@@ -1,19 +1,27 @@
-@font-face {font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url("cormorant.woff2") format("woff2")}
-@font-face {font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:url("cormorant-italic.woff2") format("woff2")}
 .collection {
   --ink:#252622; --muted:#635e56; --forest:#87362b; --deep-forest:#51261f;
   --line:#dad3c9; --soft:#f3eee5; --accent:#943d2c; --paper:#fffefa;
-  --display:"Cormorant Garamond",Georgia,"Songti SC",SimSun,serif;
+  --display:var(--text-face);
   background:var(--paper); color:var(--ink);
 }
 .collection .wrap {width:min(1280px,87%)}
 .collection .site-header {position:absolute;top:0;inset-inline:0;background:none;color:white}
+.collection .site-header .language-trigger {text-shadow:0 1px 4px #0009}
 .collection .header-inner {height:92px;gap:30px;justify-content:space-between;border-bottom:1px solid #ffffff4d}
-.collection .brand {font:500 1.86rem/1 var(--display);letter-spacing:-.045em;color:inherit;gap:12px}
-.collection .brand-mark {width:35px;height:35px;color:inherit}
+/* Champagne brush and pale lettering against the hero and charcoal footer. */
+.collection :is(.site-header,.site-footer) .brand {--brush:#e6bd83;--sun:#ef6042;color:#f6e8d2}
+@media (max-width:880px) {
+  .collection .site-header::before {
+    content:"";position:absolute;inset:0 0 -55px;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,#0b101ab0,#0b101a8c 40%,transparent)
+  }
+}
+@media (min-width:1101px) {
+  .collection .site-header .brand-logo {width:231px}
+}
 .collection .nav-links {gap:clamp(24px,3vw,52px)}
 .collection .nav-links a {font-weight:500;font-size:.96rem}
-.collection .nav-links a:hover,.collection .language-link:hover {color:#ffdcab;text-decoration:underline;text-underline-offset:6px}
+.collection .nav-links a:hover,.collection .language-trigger:hover {color:#ffdcab;text-decoration:underline;text-underline-offset:6px}
 .collection .header-actions {margin-left:0;gap:28px}
 .collection .button {border-radius:3px;min-height:46px}
 .collection .hero {background:#1b1c20;height:clamp(615px,48vw,780px)}
@@ -37,15 +45,15 @@
   }
 }
 .collection .hero-inner {width:min(1280px,87%);text-align:left;padding:7px 0 0}
-.intro {display:flex;align-items:center;gap:16px;font-weight:600;text-transform:uppercase;font-size:.82rem;color:#e9c999;letter-spacing:.185em}
+.intro {display:flex;align-items:center;gap:16px;font-weight:500;font-size:.96rem;color:#f2d7b1;letter-spacing:.025em}
 .intro:before {content:"";display:block;width:42px;height:1px;background:currentColor}
-.collection .hero h1 {font:500 clamp(5.4rem,7.65vw,8.1rem)/.94 var(--display);letter-spacing:-.056em;margin:21px 0 25px;color:#fffdf7;text-shadow:none}
+.collection .hero h1 {font:600 clamp(4.25rem,6.4vw,6.6rem)/1.01 var(--display);letter-spacing:-.035em;margin:21px 0 25px;color:#fffdf7;text-shadow:none}
 .collection .hero h1 em {color:#f4dcb5}
 .collection .hero-inner>p {max-width:min(450px,42vw);font-size:1.09rem;line-height:1.64;letter-spacing:.004em;font-weight:400;color:#fffdf6e6;margin:0;text-shadow:none}
 .collection .hero-slide figcaption {bottom:112px;transform:translateY(50%);justify-content:flex-end;font-weight:400;letter-spacing:.015em}
 .collection #tour-search {
   position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);width:min(1280px,87%);
-  border-radius:4px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,18vw,232px);
+  border-radius:4px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto auto clamp(138px,16vw,208px);
   box-shadow:0 11px 36px #221c1514,0 1px 4px #221c150d;color:var(--ink);z-index:4;
 }
 .collection #tour-search:focus-within {box-shadow:0 11px 36px #221c151c,0 0 0 2px #c0986e}
@@ -58,13 +66,13 @@
 .collection #tour-suggestions.above {top:auto;bottom:calc(100% + 23px)}
 .collection #tour-suggestions button:hover,.collection #tour-suggestions button:focus {background:#f6f0e8}
 .collection .trips {padding-top:clamp(104px,8vw,132px);padding-bottom:clamp(54px,5vw,90px)}
-.collection h2 {font:500 clamp(2.65rem,4.1vw,4.25rem)/1.08 var(--display);letter-spacing:-.05em}
+.collection h2 {font:600 clamp(2.15rem,3vw,3.2rem)/1.16 var(--display);letter-spacing:-.024em}
 .collection .trip-head {margin-bottom:35px}
 .collection .filters {gap:clamp(18px,2.8vw,38px)}
 .collection .filters button {background:none;color:var(--muted);border-radius:0;border:none;border-bottom:2px solid transparent;font-size:1rem;font-weight:500;padding:0}
 .collection .filters button[aria-pressed=true],.collection .filters button:hover {color:var(--accent);border-color:currentColor}
 .collection .faq {border-top:1px solid var(--line)}
-.collection .faq-heading .intro {color:var(--accent);font-size:.875rem;gap:12px;letter-spacing:.12em;margin:5px 0 15px}
+.collection .faq-heading .intro {color:var(--accent);font-size:.875rem;gap:12px;letter-spacing:.025em;margin:5px 0 15px}
 .collection .faq-heading .intro::before {width:28px}
 .collection .faq-heading h2 {text-wrap:balance}
 .collection .faq-list summary {color:var(--ink);font-size:1.05rem;line-height:1.45;font-weight:600;padding-block:1.1rem}
@@ -84,16 +92,14 @@
 }
 .collection .site-footer {background:#1b1c20;color:#fffdf6}
 .collection .footer-inner>p {color:#ece0cb}
-.collection:lang(zh-Hans) .hero h1 {font-size:clamp(4.5rem,6.1vw,7.5rem);letter-spacing:.02em;line-height:1.1}
-.collection:lang(zh-Hans) em {font-style:normal}
-.collection:lang(zh-Hans) :is(.brand,h2) {letter-spacing:.02em;line-height:1.25}
-.collection:lang(zh-Hans) .brand {font-size:1.5rem}
-.collection:lang(zh-Hans) h2 {font-size:clamp(2rem,3vw,3.25rem)}
+.collection:lang(zh) .hero h1 {font-size:clamp(3.5rem,5.1vw,5.5rem);letter-spacing:0;line-height:1.22;font-weight:550}
+.collection:lang(zh) .hero-inner>p {line-height:1.8}
+.collection:lang(zh) h2 {letter-spacing:0;line-height:1.32}
+.collection:lang(zh) h2 {font-size:clamp(1.65rem,2.3vw,2.3rem)}
 @media (max-width:1040px) {
   .collection .wrap,.collection .hero-inner,.collection #tour-search {width:91%}
   .collection .nav-links,.collection .header-actions,.collection .header-inner {gap:20px}
-  .collection .brand {font-size:1.6rem;gap:9px}
-  .collection .hero h1 {font-size:clamp(4.7rem,8vw,5.5rem)}
+  .collection .hero h1 {font-size:clamp(3.7rem,6.9vw,4.65rem)}
   .collection .hero-inner>p {font-size:1rem;max-width:41%}
   .collection .place {padding-inline:14px}
   .collection .search-button {padding-inline:13px}
@@ -114,26 +120,24 @@
   .collection .place {padding-inline:12px;gap:12px}
   .collection .place input {font-size:1rem}
   .collection .search-button {font-size:1rem}
-  .collection .intro {font-size:.75rem}
+  .collection .intro {font-size:.85rem}
 }
 @media (max-width:700px) {
   .collection .wrap,.collection .hero-inner,.collection #tour-search {width:calc(100% - 40px)}
-  .collection .brand {font-size:1.4rem;gap:8px}
-  .collection .brand-mark {width:29px;height:29px}
   .collection .header-actions {gap:9px}
   .collection .header-inner {gap:5px;height:68px}
-  .collection .language-link {font-size:.825rem}
+  .collection .language-trigger {font-size:.875rem}
   .collection .hero {height:clamp(592px,76svh,700px);display:flex;align-items:flex-end;justify-content:center}
   .collection .hero-slide img,.collection .hero-slide[data-scene="temple"] img {width:100%;height:100%;object-position:var(--focal-point,53% 50%)}
   .collection .hero-slide[data-scene="temple"] img {object-position:50% 100%}
   .collection .hero-slide[data-scene="shanghai"] img {object-position:32% 50%}
   .collection .hero-slide[data-scene="canton"] img {object-position:50% 10%}
-  .collection .hero-slide::after {background:linear-gradient(180deg,#0d131c8a,transparent 23%,#0d121720 34%,#0c1016a6 58%,#101519eb 84%,#14171a)}
+  .collection .hero-slide::after {background:linear-gradient(180deg,#0d131cbc,transparent 23%,#0d121720 34%,#0c1016a6 58%,#101519eb 84%,#14171a)}
   .collection .hero-inner {padding:0 0 104px}
-  .collection .hero h1 {font-size:clamp(3.5rem,13.7vw,5.5rem);line-height:.92;margin:14px 0 0}
-  .collection:lang(zh-Hans) .hero h1 {font-size:clamp(2.85rem,11vw,4.5rem);line-height:1.1}
+  .collection .hero h1 {font-size:clamp(3rem,12.5vw,4.8rem);line-height:1.02;margin:14px 0 0}
+  .collection:lang(zh) .hero h1 {font-size:clamp(2.35rem,10vw,3.9rem);line-height:1.23}
   .collection .hero-inner>p {display:none}
-  .collection .intro {font-size:.7rem;gap:11px}
+  .collection .intro {font-size:.83rem;gap:11px}
   .collection .intro:before {width:28px}
   .collection .hero-slide figcaption {bottom:64px;justify-content:flex-start;font-size:.825rem}
   .collection #tour-search {grid-template-columns:minmax(0,1fr) 48px;padding:8px}
@@ -146,21 +150,28 @@
   .collection #tour-suggestions {left:-8px;width:calc(100% + 64px);top:calc(100% + 16px)}
   .collection #tour-suggestions.above {bottom:calc(100% + 16px)}
   .collection .trips {padding-top:72px;padding-bottom:32px}
-  .collection h2 {font-size:clamp(2.13rem,9.2vw,3.1rem)}
+  .collection h2 {font-size:clamp(1.85rem,7.4vw,2.6rem)}
   .collection .trip-head {margin-bottom:20px;gap:14px;align-items:start;flex-direction:column}
   .collection .filters {gap:22px}
   .collection .filters button {font-size:.91rem;flex:none}
 }
 @media (max-width:399px) {
-  .collection .language-link>svg {display:none}
+  .collection .language-trigger>svg {display:none}
   .collection .filters {gap:12px}
   .collection .filters button {font-size:.875rem}
-  .collection .brand {font-size:1.25rem}
 }
 @media (max-width:345px){
   .collection .wrap,.collection .hero-inner,.collection #tour-search {width:calc(100% - 28px)}
-  .collection .brand-mark {width:22px;height:22px}
-  .collection .brand {font-size:1.14rem;gap:5px}
   .collection .header-actions {gap:2px}
   .collection .filters {gap:9px}
+}
+
+.collection .hs-panel,.collection #hs-done {border-radius:6px}
+.collection .hs-trigger>svg:first-child {color:var(--accent)}
+@media(max-width:760px){
+  .collection #tour-search {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 46px;padding:8px}
+  .collection #tour-search .search-button {border-radius:4px}
+  .collection .trips {padding-top:90px}
+  .collection .hero-slide figcaption {bottom:86px}
+  .collection .hero-inner {padding-bottom:122px}
 }

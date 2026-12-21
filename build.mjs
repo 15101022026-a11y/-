@@ -1,21 +1,44 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { editorial } from './src/collection.mjs';
-import { tour } from './src/tour.mjs';
+import { tourView } from './src/tour-view.mjs';
+import { beijing } from './src/beijing.mjs';
+import { tours, hiddenTourIds } from './src/catalog.mjs';
 import { stories } from './src/stories.mjs';
 import { picks, picksYear, picksCopy } from './src/picks.mjs';
 import { galleryFor } from './src/gallery.mjs';
 import { travelFaq } from './src/travel-faq.mjs';
+import { headerTools, contactDialog } from './src/help.mjs';
 import { icons } from './src/icons.mjs';
 import { copy, routes, discover } from './src/content.mjs';
 
+import { existsSync } from 'node:fs';
+import { departures as defaultDepartures } from './src/departures.mjs';
+import { partyLimit } from './src/party-limits.mjs';
+
 const project = fileURLToPath(new URL('.', import.meta.url));
-const fromRoot = (file) => `${project}${file}`;
+const workerBuild = existsSync(project+'app/api/reservations/route.ts');
+const fromRoot = file => project + (workerBuild ? file.replace(/^dist\//,'dist/client/') : file);
+
+// The request handler validates the same tours and dates that the calendar displays.
+if (workerBuild) {
+  const sale = tours.filter(hasDepartures).map(tour => ({
+    id: tour.id,
+    en: tour.en.title,
+    hant: tour.hant.title,
+    limit: partyLimit(tour.id),
+    days: tour.days,
+    dates: Object.entries(tour.departures ?? defaultDepartures).flatMap(([month, days]) =>
+      days.map(day => month+'-'+String(day).padStart(2,'0')))
+  }));
+  await writeFile(fromRoot('app/api/reservations/schedule.json'), JSON.stringify(sale,null,2)+'\n');
+}
+if (process.argv.includes('--schedule-only')) process.exit(0);
 const cityIndex = JSON.stringify({
   cities: JSON.parse(await readFile(fromRoot('src/cities.json'), 'utf8')),
   licence: await readFile(fromRoot('src/assets/city-license.txt'), 'utf8')
 }).replace(/</g, '\\u003c');
-const origin = new URL(process.env.SITE_ORIGIN || 'https://beijing-first-routes.buzzy-pear-7642.chatgpt.site').origin;
+const origin = new URL(process.env.SITE_ORIGIN || 'https://unconfigured.invalid').origin;
 const indexable = process.env.SITE_INDEXABLE === 'true';
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -25,36 +48,74 @@ function icon(name, size = 20) {
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
 }
 
-const mark = '<svg class="brand-mark" width="42" height="42" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M23 0h2v5Q34 11 41 11L39 14H9L7 11Q14 11 23 5ZM14 16H34Q38 19 45 20L43 23H5L3 20Q10 19 14 16ZM11 25H37Q40 28 48 29L46 32H2L0 29Q8 28 11 25ZM8 34H13V42H8ZM19 34H22V42H19ZM26 34H29V42H26ZM35 34H40V42H35ZM4 44H44V47H4Z"/></svg>';
+function mark(assets) {
+  return `<img class="brand-logo" src="${assets}/china-tale.png" alt="CHINA TALE" width="720" height="240">`;
+}
+
+const languages = {
+  en: { prefix: '', name: 'English', label: 'Choose language' },
+  hant: { prefix: 'zh-hant/', name: '繁體中文', label: '切換語言' }
+};
+const locales = Object.keys(languages);
+const pageUrl = (locale, path = '') => origin + '/' + languages[locale].prefix + path;
+
+function alternateLinks(path = '') {
+  const links = locales.map(key =>
+    '<link rel="alternate" hreflang="' + copy[key].language + '" href="' + pageUrl(key, path) + '">');
+  links.push('<link rel="alternate" hreflang="x-default" href="' + pageUrl('en', path) + '">');
+  return links.join('\n  ');
+}
+
+// Relative links work for the base site, the collection and the standalone export.
+function fontPreload(locale, assets) {
+  const face = { en: 'latin', hant: 'tc' }[locale];
+  return '<link rel="preload" href="' + assets + '/linghang-' + face + '.woff2" as="font" type="font/woff2" crossorigin>';
+}
+
+function languageMenu(locale, path = '') {
+  const { name, label, prefix } = languages[locale];
+  const root = '../'.repeat((prefix + path).split('/').length - 1) || './';
+  const options = locales.map(key => {
+    const item = languages[key];
+    const lang = copy[key].language;
+    if (key === locale) return '<span lang="' + lang + '" aria-current="page">' + item.name + '</span>';
+    return '<a class="language-link" data-locale="' + key + '" lang="' + lang + '" hreflang="' + lang +
+      '" href="' + root + item.prefix + path + '">' + item.name + '</a>';
+  });
+  return '<details class="language-menu"><summary class="language-trigger" aria-label="' + label + ' · ' + name + '">' +
+    icon('Globe', 18) + name + '</summary><div class="language-options">' + options.join('') + '</div></details>';
+}
 
 function searchWords(entry) {
-  return ['en', 'zh'].flatMap(lang => {
+  // Match Simplified Chinese queries without offering a third interface.
+  const searchLanguages = entry.zh ? [...locales, 'zh'] : locales;
+  return searchLanguages.flatMap(lang => {
     const text = entry[lang];
-    return [text.title, text.headline, text.summary, text.lead, ...text.itinerary.flat()];
+    const sights = text.timeline?.flat().flatMap(([, , , , points]) => points?.map(([name]) => name) || []) || [];
+    return [text.title, text.headline, text.summary, text.lead, text.teaser, text.label, ...text.itinerary.flat(), ...sights];
   }).filter(Boolean).join(' ');
 }
 
-function routeCard(route, locale, assets, edit, index) {
+// Reference itineraries are opened only from editorial links and saved bookmarks.
+function sampleDialog(route, locale, assets, edit, index) {
   const t = copy[locale];
   const r = route[locale];
   const wall = edit && index === 0;
-  const label = edit ? r.headline : r.title;
-  return `<article class="route-card" id="${route.id}" data-route-card data-days="${route.days}" data-group="${route.group}" data-keywords="${escape(searchWords(route))}">
-      <details class="route-details" name="journeys">
-        <summary>
-          <img src="${assets}/${wall ? 'autumn.jpg' : route.image}" alt="${escape(wall ? edit.wallAlt : r.alt)}" width="960" height="540" loading="lazy" decoding="async">
-          <span class="route-heading"><span class="route-path">${escape(r.cities)}</span><span class="route-title">${escape(label)}</span></span>
-          <span class="route-length">${t.duration(route.days)}</span>
-          <span class="sr-only">${t.details}</span>
-          <span class="disclosure-icon" aria-hidden="true"></span>
-        </summary>
-        <p class="route-summary">${escape(r.summary)}</p>
+  const close = {en:'Close itinerary', zh:'关闭行程', hant:'關閉行程'}[locale];
+  return `<dialog class="sample-itinerary" id="${route.id}" aria-labelledby="${route.id}-title">
+    <div class="sample-content">
+      <button class="pick-close" type="button" aria-label="${close}" autofocus>${icon('X',22)}</button>
+      <img class="sample-cover" src="${assets}/${wall ? 'autumn.jpg' : route.image}" alt="${escape(wall ? edit.wallAlt : r.alt)}" width="960" height="540" loading="lazy" decoding="async">
+      <div class="sample-body">
+        <p class="sample-kind">${t.sample} · ${t.duration(route.days)}</p>
+        <h2 id="${route.id}-title">${escape(r.cities)}</h2>
+        <p>${escape(r.summary)}</p>
         <ol class="day-list">
           ${r.itinerary.map(([title, description], i) => `<li><span class="day-number">${t.day(i + 1)}</span><p><strong>${title}</strong> ${description}</p></li>`).join('\n          ')}
         </ol>
-        ${edit ? '' : `<button class="button button-secondary card-quote" type="button" data-quote-route="${route.id}">${t.enquire}</button>`}
-      </details>
-    </article>`;
+      </div>
+    </div>
+  </dialog>`;
 }
 
 function picksSection(locale, assets) {
@@ -72,7 +133,7 @@ function picksSection(locale, assets) {
               <div>
                 <h4 itemprop="name">${escape(title)}</h4>
                 <p itemprop="description">${escape(tip)}</p>
-                <a href="#${trip.id}">${escape(labels.route(trip[locale].cities, trip.days))}</a>
+                <a href="#${trip.id}" aria-haspopup="dialog" aria-controls="${trip.id}">${escape(labels.route(trip[locale].cities, trip.days))}</a>
               </div>
             </li>`;
     }).join('\n            ');
@@ -122,7 +183,7 @@ function storyTitle(title) {
 }
 
 function storySection(locale, assets) {
-  const zh = locale === 'zh';
+  const zh = locale !== 'en';
   const [cover, ...contents] = stories;
   const lead = cover[locale];
   const items = contents.map(story => {
@@ -144,7 +205,7 @@ function storySection(locale, assets) {
             <span class="story-topic">${zh ? '北京' : 'Beijing'} · ${escape(lead.category)}</span>
             <h3>${storyTitle(lead.title)}</h3>
             <p>${escape(lead.intro)}</p>
-            <span class="story-read">${zh ? '阅读全文' : 'Read story'}${storyArrow}</span>
+            <span class="story-read">${{ en: 'Read story', zh: '阅读全文', hant: '閱讀全文' }[locale]}${storyArrow}</span>
           </div>
         </a>
       </div>
@@ -155,20 +216,17 @@ function storySection(locale, assets) {
 }
 
 function storyPage(story, next, locale, collection) {
-  const zh = locale === 'zh';
+  const zh = locale !== 'en';
   const t = copy[locale];
   const s = story[locale];
   const assetBase = '../../' + (collection ? '../' : '') + (zh ? '../' : '') + 'assets';
   const path = `stories/${story.slug}/`;
-  const enUrl = `${origin}/${path}`;
-  const zhUrl = `${origin}/zh/${path}`;
-  const canonical = zh ? zhUrl : enUrl;
-  const alternate = (zh ? '../../../' : '../../zh/') + path;
+  const canonical = pageUrl(locale, path);
   const photo = `${origin}/assets/${story.image}`;
   const schema = {
     '@context': 'https://schema.org', '@type': 'Article',
     headline: s.title, description: s.intro, inLanguage: t.language, image: photo,
-    author: { '@type': 'Organization', name: t.brand, url: origin + (zh ? '/zh/' : '/') },
+    author: { '@type': 'Organization', name: t.brand, url: pageUrl(locale) },
     mainEntityOfPage: canonical
   };
   const back = `<a class="story-back" data-return="stories" href="../../#stories">${storyArrow}${zh ? '旅行故事' : 'Travel stories'}</a>`;
@@ -183,26 +241,27 @@ function storyPage(story, next, locale, collection) {
   <meta name="description" content="${escape(s.intro)}">
   <meta name="robots" content="${indexable && !collection ? 'index' : 'noindex'},follow">
   <link rel="canonical" href="${canonical}">
-  <link rel="alternate" hreflang="en" href="${enUrl}">
-  <link rel="alternate" hreflang="zh-Hans" href="${zhUrl}">
-  <link rel="alternate" hreflang="x-default" href="${enUrl}">
+  ${alternateLinks(path)}
   <meta property="og:type" content="article">
   <meta property="og:title" content="${escape(s.title)}">
   <meta property="og:description" content="${escape(s.intro)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${photo}">
   <meta property="og:image:alt" content="${escape(s.alt)}">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="${assetBase}/china-tale-icon.svg">
+  ${fontPreload(locale, assetBase)}
   <link rel="stylesheet" href="${assetBase}/styles.css">
+  <script src="${assetBase}/language.js" defer></script>
+  <script src="${assetBase}/help.js" defer></script>
   ${collection ? `<link rel="stylesheet" href="${assetBase}/collection.css">` : ''}
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 </head>
 <body class="${collection ? 'collection ' : ''}reading">
   <a class="skip-link" href="#main">${t.skipLink}</a>
   <header class="wrap journal-header">
-    <a class="brand" data-return="main" href="../../" aria-label="${t.homeLabel}">${mark}<span>${t.brand}</span></a>
+    <a class="brand" data-return="main" href="../../" aria-label="${t.homeLabel}">${mark(assetBase)}</a>
     ${back}
-    <a class="language-link" href="${alternate}" lang="${t.alternateLanguage}" hreflang="${t.alternateLanguage}">${icon('Globe',18)}${t.switchLanguage}</a>
+    ${headerTools(locale, languageMenu(locale, path), true, icon)}
   </header>
   <main class="wrap" id="main">
     <article class="${story.slug}">
@@ -231,12 +290,13 @@ function storyPage(story, next, locale, collection) {
       </a>
     </nav>
   </main>
+  ${contactDialog(locale, icon)}
 </body>
 </html>\n`;
 }
 
 async function buildStories(locale, collection) {
-  const root = `dist/${collection ? 'collection/' : ''}${locale === 'zh' ? 'zh/' : ''}stories/`;
+  const root = `dist/${collection ? 'collection/' : ''}${languages[locale].prefix}stories/`;
   await Promise.all(stories.map(async (story, i) => {
     const dir = fromRoot(root + story.slug);
     const next = stories[(i + 1) % stories.length];
@@ -245,44 +305,77 @@ async function buildStories(locale, collection) {
   }));
 }
 
-function tourPrice(s) {
-  return `<span class="tour-price"><span>${s.rate}</span> <strong>${tour.price}</strong> <span>${s.person}</span></span>`;
+function tourCover(tour, s) {
+  const file = tour.poster || (tour.extra ? s.gallery[0][0] : 'opera-beijing.jpg');
+  const alt = s.gallery.find(([name]) => name === file)?.[1] || s.title;
+  return { file, alt };
 }
 
-function tourFeature(locale, assets) {
+function tourListSchema(locale) {
+  const list = {
+    '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: tours.length,
+    itemListElement: tours.map((tour, index) => ({
+      '@type': 'ListItem', position: index + 1, name: tour[locale].title,
+      url: pageUrl(locale, `tours/${tour.id}/`)
+    }))
+  };
+  return '<script type="application/ld+json">' + JSON.stringify(list).replace(/</g, '\\u003c') + '</script>';
+}
+
+function hasDepartures(tour) {
+  return Object.values(tour.departures ?? defaultDepartures).some(days => days.length > 0);
+}
+
+function tourFeature(tour, locale, assets, beijingList = false) {
+  const prefix = beijingList ? 'bj-' : '';
   const s = tour[locale];
-  return `<article class="tour-feature" id="tour-${tour.city}-${tour.id}" data-tour-offer data-days="${tour.days}" data-group="single" data-keywords="${escape([tour.id, tour.keywords, searchWords(tour)].join(' '))}">
-        <a data-tour="${tour.id}" href="./tours/${tour.id}/" aria-labelledby="tour-name tour-kind tour-read">
-          <span class="tour-thumb"><img src="${assets}/opera-beijing.jpg" width="1500" height="2151" loading="lazy" alt="${escape(s.photo)}"></span>
+  const { file, alt } = tourCover(tour, s);
+  const group = tour.city.includes('-') ? 'multi' : 'single';
+  const read = s.read || (locale === 'en' ? 'View itinerary' : '查看行程');
+  const video = { en: 'Video', zh: '视频', hant: '影片' }[locale];
+  const unavailable = {en:'No dates available', zh:'暂无可订班期', hant:'暫無可訂班期'}[locale];
+  const unverified = {en:'Departure dates on request',zh:'班期待确认',hant:'班期待確認'}[locale];
+  const price = !hasDepartures(tour) ? `<span class="tour-price">${tour.soldOut ? unavailable : unverified}</span>` : tour.price ? `<span class="tour-price">${escape(s.rate || '')} <strong>${escape(tour.price)}</strong> ${escape(s.person || '')}</span>` : '';
+  const search = [tour.id, tour.keywords, searchWords(tour), tour.video && 'video 视频 影片'].filter(Boolean).join(' ');
+  return `<article class="tour-feature" id="${prefix}tour-${tour.city}-${tour.id}" ${beijingList ? 'data-bj-offer' : 'data-tour-offer'} data-days="${tour.days}" data-group="${group}" data-keywords="${escape(search)}">
+        <a ${beijingList ? 'data-bj-product' : 'data-tour'}="${tour.id}" href="./tours/${tour.id}/${beijingList ? '?from=beijing' : ''}" aria-labelledby="${prefix}tour-name-${tour.id} ${prefix}tour-duration-${tour.id}${tour.video ? ' '+prefix+'tour-video-'+tour.id : ''} ${prefix}tour-read-${tour.id}">
+          <span class="tour-thumb">
+            <img src="${assets}/${escape(file)}" data-frame="${escape(file)}" loading="lazy" decoding="async" alt="${escape(alt)}">
+            ${tour.video ? `<span class="tour-video-badge" id="${prefix}tour-video-${tour.id}" role="img" aria-label="${video}"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 1v10l9-5z"/></svg></span>` : ''}
+          </span>
           <div class="tour-tease">
-            <span class="tour-eyebrow" id="tour-kind">${s.label} · ${s.duration}</span>
-            <h3 id="tour-name">${s.title}</h3>
-            <p>${s.teaser}</p>
+            <span class="tour-eyebrow">${escape(s.label)}</span>
+            <h3 id="${prefix}tour-name-${tour.id}">${escape(s.title)}</h3>
+            <p>${escape(s.teaser)}</p>
           </div>
           <div class="tour-peek">
-            ${tourPrice(s)}
-            <span class="tour-read" id="tour-read">${s.read} ${storyArrow}</span>
+            ${price}
+            <div class="tour-bottom">
+              <span class="tour-read" id="${prefix}tour-read-${tour.id}">${escape(read)} ${storyArrow}</span>
+              <span class="tour-duration" id="${prefix}tour-duration-${tour.id}">${escape(s.duration)}</span>
+            </div>
           </div>
         </a>
       </article>`;
 }
 
-function tourPage(locale, collection) {
-  const zh = locale === 'zh';
+function tourPage(tour, locale, collection) {
+  const zh = locale !== 'en';
   const t = copy[locale];
   const s = tour[locale];
   const assetBase = '../../' + (collection ? '../' : '') + (zh ? '../' : '') + 'assets';
   const path = `tours/${tour.id}/`;
-  const enUrl = `${origin}/${path}`;
-  const zhUrl = `${origin}/zh/${path}`;
-  const canonical = zh ? zhUrl : enUrl;
-  const alternate = (zh ? '../../../' : '../../zh/') + path;
-  const photo = `${origin}/assets/opera-beijing.jpg`;
+  const canonical = pageUrl(locale, path);
+  const title = s.pageTitle || s.title;
+  const cover = tourCover(tour, s);
+  const photo = `${origin}/assets/${cover.file}`;
+  const cities = zh ? { beijing: '北京', xian: '西安', shanghai: '上海' }
+                    : { beijing: 'Beijing', xian: 'Xi’an', shanghai: 'Shanghai' };
   const schema = {
     '@context': 'https://schema.org', '@type': 'TouristTrip',
-    name: s.pageTitle, description: s.lead, url: canonical, image: photo,
+    name: title, description: s.lead, url: canonical, image: photo, inLanguage: t.language,
     identifier: tour.id,
-    tripOrigin: { '@type': 'City', name: zh ? '北京' : 'Beijing' },
+    tripOrigin: { '@type': 'City', name: cities[tour.city.split('-')[0]] },
     itinerary: {
       '@type': 'ItemList', numberOfItems: s.itinerary.length,
       itemListElement: s.itinerary.map(([name, description], i) => ({
@@ -290,98 +383,50 @@ function tourPage(locale, collection) {
       }))
     }
   };
-  const back = `<a class="story-back" data-return="trips" href="../../#trips">${storyArrow}${s.back}</a>`;
-  const book = `<a class="button button-primary tour-book" href="${escape(tour.url)}" target="_blank" rel="noopener noreferrer">${s.book} ${storyArrow}</a>`;
-  const list = (heading, rows) => `<div><h3>${heading}</h3><ul>${rows.map(line => `<li>${escape(line)}</li>`).join('')}</ul></div>`;
+  const back = `<a class="story-back" data-return="trips" href="../../#trips">${storyArrow}${escape(s.back || (zh ? '全部行程' : 'All journeys'))}</a>`;
+  const d = collection ? editorial[locale] : discover[locale];
   return `<!doctype html>
 <html lang="${t.language}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escape(s.pageTitle)} | ${escape(t.brand)}</title>
+  <title>${escape(title)} | ${escape(t.brand)}</title>
   <meta name="description" content="${escape(s.lead)}">
   <meta name="robots" content="${indexable && !collection ? 'index' : 'noindex'},follow">
   <link rel="canonical" href="${canonical}">
-  <link rel="alternate" hreflang="en" href="${enUrl}">
-  <link rel="alternate" hreflang="zh-Hans" href="${zhUrl}">
-  <link rel="alternate" hreflang="x-default" href="${enUrl}">
+  ${alternateLinks(path)}
   <meta property="og:type" content="website">
-  <meta property="og:title" content="${escape(s.pageTitle)}">
+  <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(s.lead)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${photo}">
-  <meta property="og:image:alt" content="${escape(s.photo)}">
-  <link rel="icon" href="data:,">
+  <meta property="og:image" content="${escape(photo)}">
+  <meta property="og:image:alt" content="${escape(cover.alt)}">
+  <link rel="icon" type="image/svg+xml" href="${assetBase}/china-tale-icon.svg">
+  ${fontPreload(locale, assetBase)}
   <link rel="stylesheet" href="${assetBase}/styles.css">
+  <script src="${assetBase}/language.js" defer></script>
+  <script src="${assetBase}/help.js" defer></script>
   ${collection ? `<link rel="stylesheet" href="${assetBase}/collection.css">` : ''}
+  <link rel="stylesheet" href="${assetBase}/tour.css">
+  <link rel="stylesheet" href="${assetBase}/reservation.css">
+  <script src="${assetBase}/reservation.js" defer></script>
+  <script src="${assetBase}/tour.js" defer></script>
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 </head>
 <body class="${collection ? 'collection ' : ''}reading tour-page">
-  <a class="skip-link" href="#main">${t.skipLink}</a>
-  <header class="wrap journal-header">
-    <a class="brand" data-return="main" href="../../" aria-label="${t.homeLabel}">${mark}<span>${t.brand}</span></a>
-    ${back}
-    <a class="language-link" href="${alternate}" lang="${t.alternateLanguage}" hreflang="${t.alternateLanguage}">${icon('Globe',18)}${t.switchLanguage}</a>
-  </header>
-  <main class="wrap" id="main">
-    <header class="tour-lead">
-      <div class="tour-intro">
-        <span class="tour-eyebrow">${s.label} · ${s.duration}</span>
-        <h1>${zh ? s.title : 'Beijing, <em>Backstage</em>'}</h1>
-        <p>${s.lead}</p>
-        <div class="tour-quote">
-          ${tourPrice(s)}
-          <small>${s.terms}</small>
-        </div>
-        <div class="tour-actions">
-          ${book}
-          <a class="tour-read" href="#itinerary">${s.jump} ${storyArrow}</a>
-        </div>
-      </div>
-      <img class="tour-art" src="${assetBase}/opera-poster.jpg" alt="${s.illustration}" width="1440" height="11592" fetchpriority="high">
-    </header>
-    <ul class="tour-facts">
-      <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2m0-18a4 4 0 0 1 0 8m2 4q4 1 4 5v1"/></svg>${s.guests}</li>
-      <li>${icon('Globe')}${s.language}</li>
-      <li>${icon('Building2')}${s.lodging}</li>
-      <li>${icon('Route')}${s.transfer}</li>
-    </ul>
-    <section class="tour-plan" id="itinerary" aria-labelledby="tour-heading">
-      <h2 id="tour-heading">${s.schedule}</h2>
-      <div class="tour-layout">
-        <ol class="tour-days">
-          ${s.itinerary.map(([title, text], i) => `<li class="tour-day">
-            <span class="tour-num">${zh ? `第 ${i+1} 天` : `Day ${i+1}`}</span>
-            <div><h3 id="day-${i+1}">${escape(title)}</h3><p>${escape(text)}</p></div>
-          </li>`).join('\n          ')}
-        </ol>
-        <div class="tour-gallery">
-          ${s.gallery.map(([file, alt, caption]) => `<figure><img src="${assetBase}/${file}" loading="lazy" alt="${escape(alt)}"><figcaption>${caption}</figcaption></figure>`).join('\n          ')}
-        </div>
-      </div>
-    </section>
-    <section class="tour-fees" aria-labelledby="tour-costs">
-      <h2 id="tour-costs">${s.fees}</h2>
-      <div class="tour-lists">${list(s.included,s.includes)}${list(s.excluded,s.excludes)}</div>
-    </section>
-    <section class="faq tour-notes" aria-labelledby="tour-notices">
-      <h2 id="tour-notices">${s.notes}</h2>
-      <div class="faq-list">${s.info.map(([q,a]) => `<details><summary>${escape(q)}<span class="disclosure-icon" aria-hidden="true"></span></summary><p>${escape(a)}</p></details>`).join('')}</div>
-    </section>
-    <footer class="tour-end">
-      ${back}
-      <div>${tourPrice(s)}<small>${s.priceLabel}</small></div>
-      ${book}
-    </footer>
-  </main>
+  ${tourView({
+    product: tour, locale, assetBase, icon, escape, back, mark: mark(assetBase), language: headerTools(locale, languageMenu(locale, path), true, icon),
+    links: [['picks', picksCopy[locale].nav], ['stories', zh ? '旅行故事' : 'Travel stories'], ['faq', d.faq]]
+  })}
+  ${contactDialog(locale, icon)}
 </body>
 </html>\n`;
 }
 
-async function buildTour(locale, collection) {
-  const dir = fromRoot(`dist/${collection ? 'collection/' : ''}${locale === 'zh' ? 'zh/' : ''}tours/${tour.id}`);
+async function buildTour(tour, locale, collection) {
+  const dir = fromRoot(`dist/${collection ? 'collection/' : ''}${languages[locale].prefix}tours/${tour.id}`);
   await mkdir(dir, { recursive: true });
-  await writeFile(`${dir}/index.html`, tourPage(locale, collection));
+  await writeFile(`${dir}/index.html`, tourPage(tour, locale, collection));
 }
 
 function faqMarkup(items) {
@@ -418,9 +463,10 @@ function page(locale, useCollection = false) {
   const d = { ...discover[locale], ...edit };
   const gallery = galleryFor(useCollection);
   const home = './';
-  const alternate = locale === 'en' ? './zh/' : '../';
   const assets = edit ? (locale === 'en' ? '../assets' : '../../assets') : (locale === 'en' ? './assets' : '../assets');
-  const canonical = `${origin}${locale === 'en' ? '/' : '/zh/'}`;
+  const canonical = pageUrl(locale);
+  const en = locale === 'en';
+  const bj = beijing(locale, assets, icon, escape, tour => tourFeature(tour, locale, assets, true));
 
   return `<!doctype html>
 <html lang="${t.language}">
@@ -428,36 +474,40 @@ function page(locale, useCollection = false) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>${edit ? (locale === "en" ? "Private journeys | " : "私人定制｜") : ""}${escape(t.title)}</title>
+  <title>${edit ? { en: 'Private journeys | ', zh: '私人定制｜', hant: '私人訂製｜' }[locale] : ''}${escape(t.title)}</title>
   <meta name="description" content="${escape(edit ? edit.description : t.description)}">
   <meta name="robots" content="${indexable && !edit ? 'index' : 'noindex'},follow">
   <link rel="canonical" href="${canonical}">
-  <link rel="alternate" hreflang="en" href="${origin}/">
-  <link rel="alternate" hreflang="zh-Hans" href="${origin}/zh/">
-  <link rel="alternate" hreflang="x-default" href="${origin}/">
-  <link rel="icon" href="data:,">
-  <link rel="preload" href="${assets}/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  ${alternateLinks()}
+  <link rel="icon" type="image/svg+xml" href="${assets}/china-tale-icon.svg">
+  ${fontPreload(locale, assets)}
   <link rel="stylesheet" href="${assets}/styles.css">
+  <script src="${assets}/language.js" defer></script>
+  <script src="${assets}/help.js" defer></script>
   ${edit ? `<link rel="stylesheet" href="${assets}/collection.css">` : ''}
   <script type="application/json" id="city-index">${cityIndex}</script>
   <script src="${assets}/interactions.js" defer></script>
+  <link rel="stylesheet" href="${assets}/beijing.css">
+  <script src="${assets}/beijing.js" defer></script>
+  <link rel="stylesheet" href="${assets}/guide.css">
+  <script src="${assets}/guide.js" defer></script>
   ${faqSchema(faq, t.language)}
+  ${tourListSchema(locale)}
 </head>
 <body${edit ? ' class="collection"' : ''}>
   <a class="skip-link" href="#main">${t.skipLink}</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="${home}" aria-label="${t.homeLabel}">${mark}<span>${t.brand}</span></a>
+      <a class="brand" href="${home}" aria-label="${t.homeLabel}">${mark(assets)}</a>
+      ${bj.engines}
       <nav class="nav-links" id="navigation" aria-label="${t.navigation}">
         <a href="#trips">${d.nav}</a>
         <a href="#picks">${picksCopy[locale].nav}</a>
-        <a href="#stories">${locale === 'zh' ? '旅行故事' : 'Travel stories'}</a>
+        <a href="#stories">${locale !== 'en' ? '旅行故事' : 'Travel stories'}</a>
         <a href="#faq">${d.faq}</a>
-        ${edit ? '' : `<a class="mobile-quote" href="#enquiry">${d.custom}</a>`}
       </nav>
       <div class="header-actions">
-        <a class="language-link" href="${alternate}" lang="${t.alternateLanguage}" hreflang="${t.alternateLanguage}">${icon('Globe',18)}${t.switchLanguage}</a>
-        ${edit ? '' : `<a class="button button-primary header-quote" href="#enquiry">${d.custom}</a>`}
+        ${headerTools(locale, languageMenu(locale), false, icon)}
         <button class="menu" type="button" aria-label="${d.menu}" aria-controls="navigation" aria-expanded="false">${icon('Menu',25)}${icon('X',25)}</button>
       </div>
     </div>
@@ -483,6 +533,40 @@ function page(locale, useCollection = false) {
               ${Array.from({ length: 6 }, () => `<button type="button" role="option" aria-selected="false" data-suggest="" hidden>${icon('MapPin',18)}<span></span></button>`).join('\n              ')}
             </div>
           </div>
+          <div class="hs-choice hs-when">
+            <button type="button" class="hs-trigger" id="hs-date" aria-expanded="false" aria-haspopup="dialog" aria-controls="hs-calendar">
+              ${icon('CalendarDays',21)}<span>${en ? 'Departure dates' : '出發日期'}</span>${icon('ChevronDown',16)}
+            </button>
+            <div class="hs-panel" id="hs-calendar" role="dialog" aria-labelledby="hs-month" aria-describedby="hs-range-hint" hidden>
+              <div class="hs-month-nav">
+                <button type="button" data-hs-month="-1" aria-label="${en ? 'Previous month' : '上個月'}">${icon('ChevronDown',18)}</button>
+                <strong id="hs-month" aria-live="polite"></strong>
+                <button type="button" data-hs-month="1" aria-label="${en ? 'Next month' : '下個月'}">${icon('ChevronDown',18)}</button>
+              </div>
+              <div id="hs-range-hint" aria-live="polite"></div>
+              <div class="hs-week" aria-hidden="true">${(en ? 'Mo Tu We Th Fr Sa Su' : '一 二 三 四 五 六 日').split(' ').map(day=>'<span>'+day+'</span>').join('')}</div>
+              <div class="hs-grid"></div>
+              <div class="hs-calendar-end">
+                <span class="hs-legend">${en ? 'Departure' : '有班期'}</span>
+                <button type="button" id="hs-one" hidden>${en ? 'This day only' : '只選當天'}</button>
+                <button type="button" id="hs-clear">${en ? 'Any date' : '不限日期'}</button>
+              </div>
+            </div>
+          </div>
+          <div class="hs-choice hs-guests">
+            <button type="button" class="hs-trigger" id="hs-guests" aria-expanded="false" aria-haspopup="dialog" aria-controls="hs-counter">
+              ${icon('Guests',21)}<span>${en ? '2 travellers' : '2 位旅客'}</span>${icon('ChevronDown',16)}
+            </button>
+            <div class="hs-panel" id="hs-counter" role="dialog" aria-labelledby="hs-party-title" hidden>
+              <div class="hs-step">
+                <strong id="hs-party-title">${en ? 'Travellers' : '同行人數'}</strong>
+                <button type="button" data-hs-step="-1" aria-label="${en ? 'Remove a traveller' : '減少人數'}">−</button>
+                <output aria-live="polite">2</output>
+                <button type="button" data-hs-step="1" aria-label="${en ? 'Add a traveller' : '增加人數'}">+</button>
+              </div>
+              <button type="button" id="hs-done">${en ? 'Done' : '完成'}</button>
+            </div>
+          </div>
           <button type="submit" class="search-button">${icon('Search',21)}<span>${d.submit}</span></button>
         </form>
       </div>
@@ -499,88 +583,31 @@ function page(locale, useCollection = false) {
       </div>
       <div id="search-report" hidden>
         <span id="search-term"></span>
-        <span id="route-count" role="status" data-one="${escape(t.results(1))}" data-many="${escape(t.results('{count}'))}">${t.results(routes.length + 1)}</span>
+        <span id="route-count" role="status" data-one="${escape(t.results(1))}" data-many="${escape(t.results('{count}'))}">${t.results(tours.length)}</span>
         <button type="button" data-reset-search>${d.clear}</button>
       </div>
       <div id="no-results" hidden>
         <h3 id="empty-title">${d.no}</h3>
         <p id="empty-tip">${d.tip}</p>
+        <p id="hs-empty" hidden>${en ? 'Try another departure date or change the number of travellers.' : '請改選出發日期或調整同行人數。'}</p>
         <div class="city-planning" hidden>
           <h3></h3>
           <p></p>
           <a href="#faq-destinations">${locale==='en' ? 'How to plan a trip to another city' : '如何安排其他城市的行程'}</a>
-          <a href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener noreferrer">${locale==='en' ? 'Check rail connections' : '查询铁路交通'}</a>
-        </div>
-        ${edit ? '' : `<a href="#enquiry" class="button button-primary">${d.custom}</a>`}
-      </div>
-      ${tourFeature(locale, assets)}
-      <div class="route-browser">
-        <div class="journey-view" aria-hidden="true"></div>
-        <div class="route-grid">
-        ${routes.map((route, index) => routeCard(route, locale, assets, edit, index)).join('\n        ')}
+          <a href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener noreferrer">${{ en: 'Check rail connections', zh: '查询铁路交通', hant: '查詢鐵路交通' }[locale]}</a>
         </div>
       </div>
-      <p class="sample-label">${t.sample} · ${t.routesDescription}</p>
+      <div class="tour-offers" data-visible="${tours.length}">
+        ${tours.map(tour => tourFeature(tour, locale, assets)).join('\n        ')}
+      </div>
     </section>
+
+    ${bj.browse}
+    ${bj.list}
 
     ${picksSection(locale, assets)}
 
     ${storySection(locale, assets)}
-
-${edit ? '' : `    <section class="enquiry" id="enquiry" aria-labelledby="enquiry-title">
-      <div class="wrap enquiry-inner">
-        <div class="enquiry-intro section-heading">
-          <h2 id="enquiry-title">${t.quoteTitle}</h2>
-          <p>${t.quoteDescription}</p>
-          <p class="market-note">${t.quoteFooter}</p>
-        </div>
-        <div class="enquiry-panel">
-          <form id="trip-form" method="post" data-route-label="${escape(t.resultRoute)}" data-copied="${escape(t.copied)}" data-select-summary="${escape(t.selectSummary)}">
-            <div class="form-grid">
-              <div class="field field-full">
-                <label for="trip-route">${t.route}</label>
-                <select id="trip-route" name="route">
-                  <option value="">${t.undecided}</option>
-                  ${routes.map((route) => `<option value="${route.id}">${escape(route[locale].title)} · ${t.duration(route.days)}</option>`).join('\n                  ')}
-                </select>
-              </div>
-              <div class="field">
-                <label for="trip-month">${t.month} <span>${t.optional}</span></label>
-                <select name="month" id="trip-month" data-field-label="${t.month}">
-                  <option value="">${t.monthPlaceholder}</option>
-                  ${t.months.map((month) => `<option value="${month}">${month}</option>`).join('\n                  ')}
-                </select>
-              </div>
-              <div class="field">
-                <label for="trip-travellers">${t.travellers}</label>
-                <input type="number" name="travellers" id="trip-travellers" min="1" step="1" inputmode="numeric" placeholder="4" data-field-label="${t.travellers}" required>
-              </div>
-              <div class="field">
-                <label for="trip-email">${t.email}</label>
-                <input type="email" name="email" id="trip-email" data-field-label="${t.email}" autocomplete="email" maxlength="254" required>
-              </div>
-              <div class="field">
-                <label for="trip-departure">${t.departure} <span>${t.optional}</span></label>
-                <input type="text" name="departure" id="trip-departure" data-field-label="${t.departure}" maxlength="100" placeholder="${escape(t.departurePlaceholder)}">
-              </div>
-              <div class="field field-full">
-                <label for="trip-notes">${t.notes} <span>${t.optional}</span></label>
-                <textarea name="notes" id="trip-notes" data-field-label="${t.notes}" rows="3" maxlength="1000" placeholder="${escape(t.notesPlaceholder)}"></textarea>
-              </div>
-            </div>
-            <button id="preview-button" class="button button-primary" type="submit" disabled>${t.formButton}</button>
-            <p class="form-note">${t.formNote}</p>
-            <noscript><p class="form-note">${t.scriptsNote}</p></noscript>
-          </form>
-          <div class="enquiry-result" id="enquiry-result" hidden>
-            <label for="enquiry-summary">${t.resultTitle}</label>
-            <textarea id="enquiry-summary" rows="5" readonly></textarea>
-            <button type="button" class="button button-secondary" id="enquiry-copy">${t.copyButton}</button>
-            <span class="copy-status" id="copy-status" role="status"></span>
-          </div>
-        </div>
-      </div>
-    </section>`}
 
     <section class="wrap faq" id="faq" aria-labelledby="faq-title">
       <div class="faq-heading">
@@ -595,22 +622,81 @@ ${edit ? '' : `    <section class="enquiry" id="enquiry" aria-labelledby="enquir
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="${home}" aria-label="${t.homeLabel}">${mark}<span>${t.brand}</span></a>
+      <a class="brand" href="${home}" aria-label="${t.homeLabel}">${mark(assets)}</a>
       <p>${t.footerNote}</p>
     </div>
   </footer>
+  ${contactDialog(locale, icon)}
+  ${routes.map((route, index) => sampleDialog(route, locale, assets, edit, index)).join('\n  ')}
 </body>
 </html>\n`.replace(/^[ \t]+$/gm, '');
 }
 
-await mkdir(fromRoot('dist/zh'), { recursive: true });
-await mkdir(fromRoot('dist/collection/zh'), { recursive: true });
+// Keep bookmarks to the former Simplified Chinese edition working, including
+// attraction fragments, selected departures and the return path to activities.
+async function redirectOldChinesePages(collection) {
+  const root = fromRoot('dist/' + (collection ? 'collection/' : '') + 'zh/');
+  const paths = ['', ...stories.map(story => 'stories/' + story.slug + '/'),
+    ...tours.map(tour => 'tours/' + tour.id + '/')];
+  await Promise.all(paths.map(async path => {
+    const target = '../'.repeat(path.split('/').length) + languages.hant.prefix + path;
+    await mkdir(root + path, {recursive:true});
+    await writeFile(root + path + 'index.html', `<!doctype html>
+<html lang="zh-Hant" data-language-redirect>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>繁體中文 | CHINA TALE</title>
+  <script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
+</head>
+<body><a href="${target}">前往繁體中文版</a></body>
+</html>\n`);
+  }));
+}
+
+// Replace previously published detail pages, including old language aliases.
+// A saved link to a paused tour should land on the current list, not another tour.
+async function redirectHiddenTours(collection) {
+  const root = fromRoot('dist/' + (collection ? 'collection/' : ''));
+  const variants = [
+    ['', 'en', '../../#trips', 'View tours'],
+    ['zh-hant/', 'zh-Hant', '../../#trips', '查看行程'],
+    ['zh/', 'zh-Hant', '../../../zh-hant/#trips', '查看行程']
+  ];
+  for (const id of hiddenTourIds) {
+    for (const [prefix, lang, target, label] of variants) {
+      const dir = root + prefix + 'tours/' + id + '/';
+      await mkdir(dir, {recursive:true});
+      await writeFile(dir + 'index.html', `<!doctype html>
+<html lang="${lang}" data-language-redirect data-hidden-tour>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>${label} | CHINA TALE</title>
+  <script>location.replace(${JSON.stringify(target)})</script>
+  <noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
+</head>
+<body><a href="${target}">${label}</a></body>
+</html>
+`);
+    }
+  }
+}
+
 await Promise.all([
-  ...[false, true].flatMap(collection => ['en','zh'].map(locale => buildStories(locale, collection))),
-  ...[false, true].flatMap(collection => ['en','zh'].map(locale => buildTour(locale, collection))),
+  ...[false, true].map(redirectHiddenTours),
+  ...[false, true].map(redirectOldChinesePages),
   cp(fromRoot('src/assets'), fromRoot('dist/assets'), { recursive: true }),
-  writeFile(fromRoot('dist/index.html'), page('en')),
-  writeFile(fromRoot('dist/collection/index.html'), page('en', true)),
-  writeFile(fromRoot('dist/collection/zh/index.html'), page('zh', true)),
-  writeFile(fromRoot('dist/zh/index.html'), page('zh'))
+  ...[false, true].flatMap(collection => locales.map(async locale => {
+    const dir = fromRoot('dist/' + (collection ? 'collection/' : '') + languages[locale].prefix);
+    await mkdir(dir, { recursive: true });
+    await Promise.all([
+      writeFile(dir + 'index.html', page(locale, collection)),
+      buildStories(locale, collection),
+      ...tours.map(tour => buildTour(tour, locale, collection))
+    ]);
+  }))
 ]);

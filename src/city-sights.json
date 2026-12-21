@@ -1,0 +1,662 @@
+[
+  {
+    "id": "army",
+    "city": "xian",
+    "theme": "history",
+    "district": "lintong",
+    "hours": "3–4",
+    "related": [
+      "huaqing",
+      "xawall",
+      "shaanxi"
+    ],
+    "zh": [
+      "秦始皇兵马俑",
+      "公元前 3 世纪，秦人将这支陶制军队安置在秦始皇陵东侧。陶俑原有鲜明的彩绘，工匠用朱砂调出红色，孔雀石则磨成绿色颜料。\n\n一号坑的军阵沿著夯土隔墙排开。到二号坑再近看跪射俑的发髻、铠甲和鞋底纹路。",
+      "从一号坑前端沿侧边走到修复区，再到三号坑看车马与卫队，最后在二号坑近看展柜里的单件陶俑。",
+      "想看铜车马，请另留时间前往同属博物院的丽山园。两个展区之间有接驳车。"
+    ],
+    "hant": [
+      "秦始皇兵馬俑",
+      "公元前 3 世紀，秦人將這支陶製軍隊安置在秦始皇陵東側。陶俑原有鮮明的彩繪，工匠用硃砂調出紅色，孔雀石則磨成綠色顏料。\n\n一號坑的軍陣沿著夯土隔牆排開。到二號坑再近看跪射俑的髮髻、鎧甲和鞋底紋路。",
+      "從一號坑前端沿側邊走到修復區，再到三號坑看車馬與衛隊，最後在二號坑近看展櫃裡的單件陶俑。",
+      "想看銅車馬，請另留時間前往同屬博物院的麗山園。兩個展區之間有接駁車。"
+    ],
+    "en": [
+      "Terracotta Army",
+      "In the third century BC, Qin craftsmen positioned a terracotta army east of the First Emperor’s tomb. The figures once wore vivid colours, with reds from cinnabar and greens from ground malachite.\n\nIn Pit 1, earthen partitions divide the ranks. In Pit 2, look closely at the kneeling archer’s topknot, armour plates and patterned soles.",
+      "Follow the side of Pit 1 towards the restoration area. Visit the chariot and guards in Pit 3 before finishing at the individual figures in Pit 2.",
+      "Allow extra time for the shuttle to Lishan Garden if you want to see the bronze chariots."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Terracotta_Army"
+    ]
+  },
+  {
+    "id": "bell",
+    "city": "xian",
+    "theme": "history",
+    "district": "beilin",
+    "hours": "0.5–1",
+    "related": [
+      "xadrum",
+      "muslim",
+      "xawall"
+    ],
+    "zh": [
+      "西安钟楼",
+      "钟楼始建于 1384 年，原址在今广济街口一带。随著城中心东移，工匠于 1582 年在现址新筑砖台，沿用原来的木构件重组楼身。\n\n登上外廊，东、西、南、北四条大街在脚下交会。进到楼内，门扇上的木雕又藏著一幅幅历史故事。",
+      "从地下通道的钟楼入口登楼，沿外廊绕一圈。下楼后往西走到钟鼓楼广场，回头拍下完整的楼身。",
+      "拍夜景可以留在广场上。若想进楼看木雕，先确认当天最后入场时间。"
+    ],
+    "hant": [
+      "西安鐘樓",
+      "鐘樓始建於 1384 年，原址在今廣濟街口一帶。隨著城中心東移，工匠於 1582 年在現址新築磚臺，沿用原來的木構件重組樓身。\n\n登上外廊，東、西、南、北四條大街在腳下交會。進到樓內，門扇上的木雕又藏著一幅幅歷史故事。",
+      "從地下通道的鐘樓入口登樓，沿外廊繞一圈。下樓後往西走到鐘鼓樓廣場，回頭拍下完整的樓身。",
+      "拍夜景可以留在廣場上。若想進樓看木雕，先確認當天最後入場時間。"
+    ],
+    "en": [
+      "Xi’an Bell Tower",
+      "Built in 1384 near today’s Guangji Street, the tower moved east as the city centre shifted. In 1582, builders laid a new brick platform here and reassembled the original timber frame on top.\n\nFour avenues meet below the outer gallery. Inside, carved panels on the wooden doors tell stories from Chinese history.",
+      "Enter via the pedestrian underpass and make a circuit of the gallery. Walk west towards Bell and Drum Towers Square for a view of the whole structure.",
+      "The square is a good place for evening photos. Check the last admission time if you also want to see the interior."
+    ],
+    "reading": [
+      "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%AE%89%E9%92%9F%E6%A5%BC"
+    ]
+  },
+  {
+    "id": "xawall",
+    "city": "xian",
+    "theme": "history",
+    "district": "oldtown",
+    "hours": "1.5–3",
+    "related": [
+      "bell",
+      "xadrum",
+      "pagoda"
+    ],
+    "zh": [
+      "西安城墙",
+      "西安城墙的西段与南段沿用了唐长安皇城的部分墙基。明初筑墙时，工匠将黄土逐层夯实，到了 16 世纪才在外壁和墙顶包砌青砖。\n\n从永宁门上方俯看，城门外的瓮城和护城河层层相接，进城的路线一目了然。",
+      "从永宁门登城，先看南门的楼阁与瓮城，再往文昌门方向散步。时间充裕再考虑租车沿城墙骑行。",
+      "城墙上遮荫少，夏天适合早晨或傍晚来。租车前先问清楚当日可还车的站点。"
+    ],
+    "hant": [
+      "西安城牆",
+      "西安城牆的西段與南段沿用了唐長安皇城的部分牆基。明初築牆時，工匠將黃土逐層夯實，到了 16 世紀才在外壁和牆頂包砌青磚。\n\n從永寧門上方俯看，城門外的甕城和護城河層層相接，進城的路線一目了然。",
+      "從永寧門登城，先看南門的樓閣與甕城，再往文昌門方向散步。時間充裕再考慮租車沿城牆騎行。",
+      "城牆上遮蔭少，夏天適合早晨或傍晚來。租車前先問清楚當日可還車的站點。"
+    ],
+    "en": [
+      "Xi’an City Wall",
+      "Parts of the western and southern walls rest on foundations from Tang Chang’an’s imperial city. Early Ming builders compacted earth in layers. The grey brick facing and paving came later, in the 16th century.\n\nLook down from Yongning Gate to see how the moat and the enclosed courtyard of the barbican controlled the approach to the city.",
+      "Climb up at Yongning Gate, explore the south gate complex and walk east towards Wenchang Gate. With more time, rent a bicycle for a longer stretch.",
+      "There is little shade on the wall. In summer, start early or late in the day and check where rental bikes can be returned."
+    ],
+    "reading": [
+      "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%AE%89%E5%9F%8E%E5%A2%99"
+    ]
+  },
+  {
+    "id": "goose",
+    "city": "xian",
+    "theme": "history",
+    "district": "yanta",
+    "hours": "1–2",
+    "related": [
+      "tang",
+      "shaanxi",
+      "pagoda"
+    ],
+    "zh": [
+      "大雁塔与大慈恩寺",
+      "大雁塔初建于唐永徽三年（652 年）。塔底南门两侧各有一通石碑，碑文分别出自唐太宗与唐高宗之手，皆由书法家褚遂良书写。\n\n这座塔原为收藏玄奘从印度带回的佛经而建。穿过大慈恩寺的院落，七层砖塔在殿顶之间时隐时现。",
+      "从南广场的玄奘像向北看塔，再入寺走过前殿和庭院。出寺后可接著逛大唐不夜城。",
+      "寺院参观和登塔分开收费。只想看塔的外观，南广场就有开阔的视角。"
+    ],
+    "hant": [
+      "大雁塔與大慈恩寺",
+      "大雁塔初建於唐永徽三年（652 年）。塔底南門兩側各有一通石碑，碑文分別出自唐太宗與唐高宗之手，皆由書法家褚遂良書寫。\n\n這座塔原為收藏玄奘從印度帶回的佛經而建。穿過大慈恩寺的院落，七層磚塔在殿頂之間時隱時現。",
+      "從南廣場的玄奘像向北看塔，再入寺走過前殿和庭院。出寺後可接著逛大唐不夜城。",
+      "寺院參觀和登塔分開收費。只想看塔的外觀，南廣場就有開闊的視角。"
+    ],
+    "en": [
+      "Giant Wild Goose Pagoda",
+      "The pagoda dates to 652. Two stone tablets flank its south entrance. The Tang emperors Taizong and Gaozong each composed a text, and the calligrapher Chu Suiliang wrote out both for engraving.\n\nThe pagoda was built to house Buddhist scriptures brought from India by Xuanzang. Its seven storeys appear between the roofs as you cross the courtyards of Da Ci’en Temple.",
+      "Start beside the statue of Xuanzang in the south square. Walk through the temple courtyards to the tower, then return south for the evening promenade.",
+      "Climbing the pagoda costs extra. The public square has a clear view of its exterior."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Giant_Wild_Goose_Pagoda"
+    ]
+  },
+  {
+    "id": "huaqing",
+    "city": "xian",
+    "theme": "history",
+    "district": "lintong",
+    "hours": "2–3",
+    "related": [
+      "army",
+      "goose",
+      "shaanxi"
+    ],
+    "zh": [
+      "华清宫",
+      "唐玄宗在 747 年将温泉宫改名为华清宫。白居易后来写下《长恨歌》，诗中杨贵妃在春寒时节沐浴的华清池，就在这座离宫里。\n\n在御汤遗址，沿著石砌池壁找一找进水口。几座浴池各有形状，也各有引泉入池的方式。",
+      "先沿九龙湖看临水殿阁，再到御汤遗址博物馆看海棠汤与莲花汤。留些时间参观记录西安事变的五间厅。",
+      "若要登骊山或看晚间演出，请另外安排时间，演出票也要分开预订。"
+    ],
+    "hant": [
+      "華清宮",
+      "唐玄宗在 747 年將溫泉宮改名為華清宮。白居易後來寫下《長恨歌》，詩中楊貴妃在春寒時節沐浴的華清池，就在這座離宮裡。\n\n在御湯遺址，沿著石砌池壁找一找進水口。幾座浴池各有形狀，也各有引泉入池的方式。",
+      "先沿九龍湖看臨水殿閣，再到御湯遺址博物館看海棠湯與蓮花湯。留些時間參觀記錄西安事變的五間廳。",
+      "若要登驪山或看晚間演出，請另外安排時間，演出票也要分開預訂。"
+    ],
+    "en": [
+      "Huaqing Palace",
+      "In 747, Emperor Xuanzong renamed his hot spring retreat Huaqing Palace. The poet Bai Juyi later set a scene here in his Song of Everlasting Sorrow, with Consort Yang bathing on a chilly spring day.\n\nAt the imperial baths, trace the stone rims to find the inlets where spring water once entered the differently shaped pools.",
+      "Walk around Nine Dragons Lake, then compare the Begonia and Lotus pools at the imperial baths. The Five-Room Hall tells the later story of the Xi’an Incident.",
+      "A climb up Mount Li or an evening performance needs extra time. Performances are ticketed separately."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Huaqing_Pool"
+    ]
+  },
+  {
+    "id": "shaanxi",
+    "city": "xian",
+    "theme": "museum",
+    "district": "yanta",
+    "hours": "2–3",
+    "related": [
+      "goose",
+      "pagoda",
+      "army"
+    ],
+    "zh": [
+      "陕西历史博物馆",
+      "1991 年开馆的本馆由建筑师张锦秋设计。站在正门前看，中央大殿与四角的楼阁沿中轴对称展开，借鉴了唐代宫殿的布局。\n\n看唐代陶俑时，不妨从衣襟、乐器和坐骑入手，辨认当时长安城里各地旅人带来的风俗。",
+      "本馆可按年代顺序参观。先看青铜器的纹饰，再把时间留给秦汉陶俑和唐代展品。",
+      "本馆和秦汉馆在不同地点，预约前请确认选的是小寨东路的本馆。"
+    ],
+    "hant": [
+      "陝西歷史博物館",
+      "1991 年開館的本館由建築師張錦秋設計。站在正門前看，中央大殿與四角的樓閣沿中軸對稱展開，借鑑了唐代宮殿的佈局。\n\n看唐代陶俑時，不妨從衣襟、樂器和坐騎入手，辨認當時長安城裡各地旅人帶來的風俗。",
+      "本館可按年代順序參觀。先看青銅器的紋飾，再把時間留給秦漢陶俑和唐代展品。",
+      "本館和秦漢館在不同地點，預約前請確認選的是小寨東路的本館。"
+    ],
+    "en": [
+      "Shaanxi History Museum",
+      "Architect Zhang Jinqiu drew on Tang palace design for the museum, which opened in 1991. From the entrance, look for the symmetry of the central hall and the four corner towers.\n\nOn the Tang figures, notice the cut of a coat, the shape of a musical instrument or the choice of mount. These details hint at the many cultures that met in Chang’an.",
+      "Follow the main galleries in chronological order. Start with the patterns on the bronzes, then spend time with the Qin and Han figures and the Tang collections.",
+      "Select the main museum on Xiaozhai East Road when booking. The Qin and Han branch is at a separate site."
+    ],
+    "reading": [
+      "https://zh.wikipedia.org/wiki/%E9%99%95%E8%A5%BF%E5%8E%86%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A6%86"
+    ]
+  },
+  {
+    "id": "muslim",
+    "city": "xian",
+    "theme": "street",
+    "district": "lianhu",
+    "hours": "1–2",
+    "related": [
+      "xadrum",
+      "bell",
+      "xawall"
+    ],
+    "zh": [
+      "回民街",
+      "「回民街」是西安城内多条街巷的统称。回族居民围绕清真寺聚居，形成一个个街坊。沿化觉巷往里走，就能找到街区内最大的一座清真寺。\n\n拐进北院门一带的小巷，沿途能看到店家烤饼、切肉，食客则把馍掰成细粒，等著浇上热汤。",
+      "从北院门往北走，在西羊市和大皮院一带挑几样小吃。想坐下来吃正餐，可以找一家牛羊肉泡馍店。",
+      "主街晚上人多。若进入清真寺等宗教场所，请遵守现场的衣著和拍照指引。"
+    ],
+    "hant": [
+      "回民街",
+      "「回民街」是西安城內多條街巷的統稱。回族居民圍繞清真寺聚居，形成一個個街坊。沿化覺巷往裡走，就能找到街區內最大的一座清真寺。\n\n拐進北院門一帶的小巷，沿途能看到店家烤餅、切肉，食客則把饃掰成細粒，等著澆上熱湯。",
+      "從北院門往北走，在西羊市和大皮院一帶挑幾樣小吃。想坐下來吃正餐，可以找一家牛羊肉泡饃店。",
+      "主街晚上人多。若進入清真寺等宗教場所，請遵守現場的衣著和拍照指引。"
+    ],
+    "en": [
+      "Muslim Quarter",
+      "The Muslim Quarter takes in a network of lanes where Hui communities grew up around local mosques. Huajue Lane leads to the largest of them, the Great Mosque of Xi’an.\n\nIn the lanes off Beiyuanmen, bakers tend hot griddles while diners tear flatbread into tiny pieces for steaming bowls of broth.",
+      "Walk north along Beiyuanmen, then explore Xiyangshi and Dapiyuan. For a sit-down meal, try paomo, a bowl of lamb or beef broth with torn flatbread.",
+      "The main street fills up in the evening. Observe local dress and photography rules when visiting a mosque."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Xi%27an_Muslim_Quarter"
+    ]
+  },
+  {
+    "id": "tang",
+    "city": "xian",
+    "theme": "arts",
+    "district": "yanta",
+    "hours": "1.5–2.5",
+    "related": [
+      "goose",
+      "shaanxi",
+      "bell"
+    ],
+    "zh": [
+      "大唐不夜城",
+      "大唐不夜城是以唐长安为主题的现代街区，首期于 2009 年开放。从大雁塔南广场沿中轴往南，街区的另一端便是唐城墙遗址。\n\n夜里沿街看唐代人物雕塑与街头演出，走到开阔处向北回望，大雁塔便出现在灯火上方。",
+      "日落前从大雁塔南广场向南走，经过剧院和音乐厅，沿途挑一两场街头表演停下来看。",
+      "户外演出的时间和位置会调整。先看当天公告，并在进入人潮前约好集合点。"
+    ],
+    "hant": [
+      "大唐不夜城",
+      "大唐不夜城是以唐長安為主題的現代街區，首期於 2009 年開放。從大雁塔南廣場沿中軸往南，街區的另一端便是唐城牆遺址。\n\n夜裡沿街看唐代人物雕塑與街頭演出，走到開闊處向北回望，大雁塔便出現在燈火上方。",
+      "日落前從大雁塔南廣場向南走，經過劇院和音樂廳，沿途挑一兩場街頭表演停下來看。",
+      "戶外演出的時間和位置會調整。先看當天公告，並在進入人潮前約好集合點。"
+    ],
+    "en": [
+      "Grand Tang Mall",
+      "The first section of this modern district inspired by Tang Chang’an opened in 2009. Its central promenade runs south from the square beneath the Giant Wild Goose Pagoda towards the remains of the Tang city wall.\n\nAs you pass statues of Tang figures and evening performances, look north from an open square to see the Giant Wild Goose Pagoda above the lights.",
+      "Start at the pagoda’s south square before sunset. Walk south past the concert hall and theatre, stopping for a performance along the way.",
+      "Performance times and locations can change. Check the daily programme and pick a meeting point before the crowds arrive."
+    ],
+    "reading": [
+      "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%94%90%E4%B8%8D%E5%A4%9C%E5%9F%8E"
+    ]
+  },
+  {
+    "id": "xadrum",
+    "city": "xian",
+    "theme": "history",
+    "district": "lianhu",
+    "hours": "0.5–1",
+    "related": [
+      "bell",
+      "muslim",
+      "xawall"
+    ],
+    "zh": [
+      "西安鼓楼",
+      "鼓楼建于明洪武十三年（1380 年），比钟楼早四年。南面高悬「文武盛地」匾，绕到北面则是「声闻于天」，今天看到的两匾均为复制品。\n\n沿外廊看鼓面，可以依次读到二十四节气。进入楼内，再比较不同年代鼓身和鼓架的做法。",
+      "从钟鼓楼广场走近鼓楼，在外廊看节气鼓，登楼眺望钟楼。下楼后穿过北侧的门洞就到北院门。",
+      "想同一天登钟楼和鼓楼，可先比较两处单票与联票。鼓乐演出以现场场次为准。"
+    ],
+    "hant": [
+      "西安鼓樓",
+      "鼓樓建於明洪武十三年（1380 年），比鐘樓早四年。南面高懸「文武盛地」匾，繞到北面則是「聲聞於天」，今天看到的兩匾均為複製品。\n\n沿外廊看鼓面，可以依次讀到二十四節氣。進入樓內，再比較不同年代鼓身和鼓架的做法。",
+      "從鐘鼓樓廣場走近鼓樓，在外廊看節氣鼓，登樓眺望鐘樓。下樓後穿過北側的門洞就到北院門。",
+      "想同一天登鐘樓和鼓樓，可先比較兩處單票與聯票。鼓樂演出以現場場次為準。"
+    ],
+    "en": [
+      "Xi’an Drum Tower",
+      "Built in 1380, four years before the Bell Tower, the Drum Tower carries two replica plaques. The southern inscription celebrates civil and military achievement. The northern one evokes a sound that reaches the heavens.\n\nRead the names of the 24 solar terms on the drums in the outer gallery. Indoors, compare the shapes of the drums and their stands across different periods.",
+      "Approach from Bell and Drum Towers Square. Look across to the Bell Tower from the gallery, then walk through the north arch towards Beiyuanmen.",
+      "Compare the combined ticket with individual admission if you plan to visit both towers. Check on site for drum performances."
+    ],
+    "reading": [
+      "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%AE%89%E9%BC%93%E6%A5%BC"
+    ]
+  },
+  {
+    "id": "pagoda",
+    "city": "xian",
+    "theme": "museum",
+    "district": "beilin",
+    "hours": "1.5–2.5",
+    "related": [
+      "shaanxi",
+      "xawall",
+      "goose"
+    ],
+    "zh": [
+      "小雁塔与西安博物院",
+      "小雁塔建于唐景龙年间（707 至 709 年），原有十五层。明代地震损毁了塔顶两层，今天从塔下仰望，还能数出十三层。\n\n穿过荐福寺的古树看层层砖簷，再到西安博物院对照城址图，找一找这片寺院在唐长安城里的位置。",
+      "先走进荐福寺看塔身与古钟，再穿过园林到博物院主展厅。可对照古城模型找找今天钟楼所在的位置。",
+      "预约时认准西安博物院。入园参观和登塔是不同事项，登塔开放情况以现场为准。"
+    ],
+    "hant": [
+      "小雁塔與西安博物院",
+      "小雁塔建於唐景龍年間（707 至 709 年），原有十五層。明代地震損毀了塔頂兩層，今天從塔下仰望，還能數出十三層。\n\n穿過薦福寺的古樹看層層磚簷，再到西安博物院對照城址圖，找一找這片寺院在唐長安城裡的位置。",
+      "先走進薦福寺看塔身與古鐘，再穿過園林到博物院主展廳。可對照古城模型找找今天鐘樓所在的位置。",
+      "預約時認準西安博物院。入園參觀和登塔是不同事項，登塔開放情況以現場為準。"
+    ],
+    "en": [
+      "Small Wild Goose Pagoda & Xi’an Museum",
+      "The Small Wild Goose Pagoda rose to fifteen storeys when it was built between 707 and 709. Earthquake damage during the Ming dynasty cost it the top two. You can still count the thirteen that remain.\n\nLook through the old trees of Jianfu Temple at the tiers of brick eaves. At Xi’an Museum, find the temple on a plan of Tang Chang’an.",
+      "Visit the pagoda and old bell first. Cross the garden to the main galleries and trace the streets of the old capital on the city models.",
+      "Reserve under Xi’an Museum. Entry to the grounds does not guarantee access inside the pagoda."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Small_Wild_Goose_Pagoda"
+    ]
+  },
+  {
+    "id": "bund",
+    "city": "shanghai",
+    "theme": "modern",
+    "district": "huangpu",
+    "hours": "1–2",
+    "related": [
+      "pudong",
+      "nanroad",
+      "pearl"
+    ],
+    "zh": [
+      "外滩",
+      "外滩曾是上海的金融与贸易中心。沿街的门牌也能串起一段建筑史，12 号原汇丰银行大楼建于 1923 年，紧邻的 13 号海关大楼建于 1927 年。\n\n站在江堤上，先找海关大楼的钟楼，再越过往来的渡轮，望向陆家嘴的玻璃高楼。",
+      "从外白渡桥南端沿江往南，经过和平饭店与海关大楼，再到金陵东路渡口附近回望整排建筑。",
+      "傍晚提早到，能在同一个位置看见日光、蓝调和华灯初上的变化。节假日请依现场人流指引通行。"
+    ],
+    "hant": [
+      "外灘",
+      "外灘曾是上海的金融與貿易中心。沿街的門牌也能串起一段建築史，12 號原匯豐銀行大樓建於 1923 年，緊鄰的 13 號海關大樓建於 1927 年。\n\n站在江堤上，先找海關大樓的鐘樓，再越過往來的渡輪，望向陸家嘴的玻璃高樓。",
+      "從外白渡橋南端沿江往南，經過和平飯店與海關大樓，再到金陵東路渡口附近回望整排建築。",
+      "傍晚提早到，能在同一個位置看見日光、藍調和華燈初上的變化。節假日請依現場人流指引通行。"
+    ],
+    "en": [
+      "The Bund",
+      "The Bund was once lined with banks and trading houses. Two neighbouring addresses capture the building boom of the 1920s. The former HSBC headquarters at No. 12 opened in 1923, followed by the Customs House at No. 13 in 1927.\n\nFrom the embankment, pick out the Customs House clock tower, then look across the ferry wakes to the glass towers of Lujiazui.",
+      "Start at the south end of Waibaidu Bridge. Walk south past the Peace Hotel and Customs House to the ferry landing near East Jinling Road, then look back along the waterfront.",
+      "Arrive before sunset to see the buildings in daylight and again as the lights come on. Follow crowd directions on busy evenings."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/The_Bund"
+    ]
+  },
+  {
+    "id": "yuyuan",
+    "city": "shanghai",
+    "theme": "garden",
+    "district": "huangpu",
+    "hours": "1–2",
+    "related": [
+      "citygod",
+      "bund",
+      "nanroad"
+    ],
+    "zh": [
+      "豫园",
+      "明代潘允端于 1559 年开始营建豫园，让父亲潘恩安享晚年。他在日记中多次写到园内的演出，乐寿堂便是当年的常用的演出场所。\n\n透过月洞门看池塘与假山，再沿白墙抬头找一找龙脊。细看龙身，鳞片是用瓦片一层层排成的。",
+      "从三穗堂走向大假山，再循曲廊找玉玲珑。出园后到九曲桥旁，看湖心亭倒映在水面上。",
+      "九曲桥和商场街区在园外。想看园内的假山与厅堂，请认准豫园售票入口。"
+    ],
+    "hant": [
+      "豫園",
+      "明代潘允端於 1559 年開始營建豫園，讓父親潘恩安享晚年。他在日記中多次寫到園內的演出，樂壽堂便是當年的常用的演出場所。\n\n透過月洞門看池塘與假山，再沿白牆抬頭找一找龍脊。細看龍身，鱗片是用瓦片一層層排成的。",
+      "從三穗堂走向大假山，再循曲廊找玉玲瓏。出園後到九曲橋旁，看湖心亭倒映在水面上。",
+      "九曲橋和商場街區在園外。想看園內的假山與廳堂，請認準豫園售票入口。"
+    ],
+    "en": [
+      "Yu Garden",
+      "Pan Yunduan began laying out Yu Garden in 1559 as a retreat for his father, Pan En. His diaries often mention performances in the garden, many staged in Leshou Hall.\n\nMoon gates frame views of the ponds and rockeries. Look up at the dragons along the white walls to see how rows of roof tiles form their scales.",
+      "Walk from Sansui Hall towards the Great Rockery, then follow the corridors to the Exquisite Jade Rock. Outside the garden, look across the zigzag bridge to the teahouse.",
+      "The bridge and bazaar are outside the ticketed garden. Look for the Yu Garden entrance to visit the rockery and halls."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Yu_Garden"
+    ]
+  },
+  {
+    "id": "pearl",
+    "city": "shanghai",
+    "theme": "modern",
+    "district": "pudong",
+    "hours": "1.5–2.5",
+    "related": [
+      "pudong",
+      "shtower",
+      "bund"
+    ],
+    "zh": [
+      "东方明珠广播电视塔",
+      "东方明珠于 1994 年落成，连同天线高 468 公尺。设计者从白居易《琵琶行》得到灵感，用大小错落的球体，表现琴声如珠落玉盘的意象。\n\n隔江看，球体沿著塔柱高低排列。登上观光层，黄浦江的弯道和渡轮划过的水纹都在脚下。",
+      "先在陆家嘴环形天桥拍下塔身，再依票种前往观光层。若票券包含悬空观光廊，可沿玻璃步道绕行。",
+      "不同票种包含的楼层和展馆不同。想走玻璃步道，购票时请确认是否包含 259 米观光层。"
+    ],
+    "hant": [
+      "東方明珠廣播電視塔",
+      "東方明珠於 1994 年落成，連同天線高 468 公尺。設計者從白居易《琵琶行》得到靈感，用大小錯落的球體，表現琴聲如珠落玉盤的意象。\n\n隔江看，球體沿著塔柱高低排列。登上觀光層，黃浦江的彎道和渡輪劃過的水紋都在腳下。",
+      "先在陸家嘴環形天橋拍下塔身，再依票種前往觀光層。若票券包含懸空觀光廊，可沿玻璃步道繞行。",
+      "不同票種包含的樓層和展館不同。想走玻璃步道，購票時請確認是否包含 259 米觀光層。"
+    ],
+    "en": [
+      "Oriental Pearl Tower",
+      "Completed in 1994, the tower stands 468 metres tall including its antenna. Its designers drew on Bai Juyi’s poem The Song of the Pipa, in which the music sounds like pearls falling onto a jade plate.\n\nThe staggered spheres stand out clearly from across the river. From the observation decks you can trace the curve of the Huangpu and the wakes of the ferries.",
+      "Frame the tower from the circular pedestrian bridge at Lujiazui. Ride up to the decks on your ticket and try the glass walkway if it is included.",
+      "Packages cover different levels and exhibits. Look for the 259-metre deck if the glass walkway is a priority."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower"
+    ]
+  },
+  {
+    "id": "pudong",
+    "city": "shanghai",
+    "theme": "modern",
+    "district": "pudong",
+    "hours": "1–2",
+    "related": [
+      "pearl",
+      "shtower",
+      "bund"
+    ],
+    "zh": [
+      "陆家嘴",
+      "黄浦江在这里由北折向东，围出陆家嘴这片半岛。自 1990 年代初发展为金融区后，这一带的高楼便与对岸外滩的老银行隔江相望。\n\n环形天桥让人近看东方明珠的塔柱。再往西走到滨江大道，视野便从高楼之间展向整片江面。",
+      "从陆家嘴站步行到环形天桥，沿指标走向正大广场和江边，再沿滨江大道散步。",
+      "傍晚向西看，太阳会落向浦西一侧。若想清楚看见对岸建筑的细节，可在上午前往。"
+    ],
+    "hant": [
+      "陸家嘴",
+      "黃浦江在這裡由北折向東，圍出陸家嘴這片半島。自 1990 年代初發展為金融區後，這一帶的高樓便與對岸外灘的老銀行隔江相望。\n\n環形天橋讓人近看東方明珠的塔柱。再往西走到濱江大道，視野便從高樓之間展向整片江面。",
+      "從陸家嘴站步行到環形天橋，沿指標走向正大廣場和江邊，再沿濱江大道散步。",
+      "傍晚向西看，太陽會落向浦西一側。若想清楚看見對岸建築的細節，可在上午前往。"
+    ],
+    "en": [
+      "Lujiazui",
+      "The Huangpu turns east here, forming the Lujiazui peninsula. In the early 1990s, Shanghai began building a new financial district on this bend, directly opposite the old banking houses of the Bund.\n\nOn the circular footbridge you are close to the columns of the Oriental Pearl Tower. Walk west to the promenade for an open view across the river.",
+      "Walk from Lujiazui station onto the circular bridge. Follow signs towards Super Brand Mall and the river, then continue along Binjiang Avenue.",
+      "Look west for sunset over Puxi. For a clearer view of the façades across the water, try the morning light."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Lujiazui"
+    ]
+  },
+  {
+    "id": "nanroad",
+    "city": "shanghai",
+    "theme": "street",
+    "district": "huangpu",
+    "hours": "1–2",
+    "related": [
+      "bund",
+      "shmuseum",
+      "yuyuan"
+    ],
+    "zh": [
+      "南京路步行街",
+      "20 世纪初，大型百货公司陆续进驻南京路，让人们能在一栋楼里选购各式商品。直到 2020 年，步行街才从河南中路向东延伸至外滩。\n\n白天留意百货大楼转角的钟楼和橱窗，入夜后再看霓虹招牌。接近外滩时，东方明珠会从楼宇之间露出来。",
+      "从西藏中路附近向东，沿南京东路经过浙江中路、河南中路，最后在和平饭店旁走上外滩。",
+      "全程适合步行。若只想逛靠近外滩的一段，从南京东路地铁站出发可以省下不少脚程。"
+    ],
+    "hant": [
+      "南京路步行街",
+      "20 世紀初，大型百貨公司陸續進駐南京路，讓人們能在一棟樓裡選購各式商品。直到 2020 年，步行街才從河南中路向東延伸至外灘。\n\n白天留意百貨大樓轉角的鐘樓和櫥窗，入夜後再看霓虹招牌。接近外灘時，東方明珠會從樓宇之間露出來。",
+      "從西藏中路附近向東，沿南京東路經過浙江中路、河南中路，最後在和平飯店旁走上外灘。",
+      "全程適合步行。若只想逛靠近外灘的一段，從南京東路地鐵站出發可以省下不少腳程。"
+    ],
+    "en": [
+      "Nanjing Road Pedestrian Street",
+      "In the early 20th century, department stores brought a new way of shopping to Nanjing Road, with many trades under one roof. The pedestrian section extended east from Middle Henan Road to the Bund in 2020.\n\nLook above the shop windows for clock towers on the corners of old department stores. Near the Bund, the Oriental Pearl Tower appears between the buildings.",
+      "Start near Middle Xizang Road. Walk east along East Nanjing Road past Middle Zhejiang Road and Middle Henan Road, finishing beside the Peace Hotel on the Bund.",
+      "For a shorter walk, start at East Nanjing Road metro station and follow the pedestrian street towards the river."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Nanjing_Road"
+    ]
+  },
+  {
+    "id": "citygod",
+    "city": "shanghai",
+    "theme": "street",
+    "district": "huangpu",
+    "hours": "1–1.5",
+    "related": [
+      "yuyuan",
+      "bund",
+      "nanroad"
+    ],
+    "zh": [
+      "上海城隍庙与老城厢",
+      "明代永乐年间，原来的金山神庙改为供奉城隍，守护一方水土。附近居民来此祈福，摊商也随著香客聚集，逐渐形成庙前市集。\n\n走出方浜中路的庙门，沿点心铺与茶楼相接的街巷走向九曲桥，仍能看见庙与市相邻的格局。",
+      "从方浜中路的庙门开始，参观后穿过老城厢街巷走向九曲桥。若安排了豫园，可接著从花园入口入园。",
+      "逛街区和入庙是两件事。节庆灯会期间部分区域可能改为凭票入场，请留意入口公告。"
+    ],
+    "hant": [
+      "上海城隍廟與老城廂",
+      "明代永樂年間，原來的金山神廟改為供奉城隍，守護一方水土。附近居民來此祈福，攤商也隨著香客聚集，逐漸形成廟前市集。\n\n走出方浜中路的廟門，沿點心鋪與茶樓相接的街巷走向九曲橋，仍能看見廟與市相鄰的格局。",
+      "從方浜中路的廟門開始，參觀後穿過老城廂街巷走向九曲橋。若安排了豫園，可接著從花園入口入園。",
+      "逛街區和入廟是兩件事。節慶燈會期間部分區域可能改為憑票入場，請留意入口公告。"
+    ],
+    "en": [
+      "City God Temple & Old Town",
+      "In the early 15th century, a shrine to the spirit of Jinshan became a temple to Shanghai’s guardian deity. Traders followed the worshippers, and a busy market grew up around the temple.\n\nFollow the snack shops and teahouses from the temple on Middle Fangbang Road to the zigzag bridge. The market still winds right up to the temple gates.",
+      "Start at the temple gate on Middle Fangbang Road. After the courtyards, walk through the bazaar to the bridge and continue to the entrance of Yu Garden.",
+      "The surrounding streets and temple have separate access arrangements. Some areas may require a ticket during lantern festivals."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/City_God_Temple_of_Shanghai"
+    ]
+  },
+  {
+    "id": "jade",
+    "city": "shanghai",
+    "theme": "history",
+    "district": "putuo",
+    "hours": "1–1.5",
+    "related": [
+      "shmuseum",
+      "nanroad",
+      "bund"
+    ],
+    "zh": [
+      "玉佛禅寺",
+      "玉佛禅寺始建于 1882 年，最早供奉的两尊玉佛从缅甸经海路抵沪。一尊是高约 1.95 公尺的坐佛，另一尊是体型较小的卧佛。\n\n看卧佛时可留意材质。寺中另有一尊较大的卧佛，是新加坡信众捐赠的大理石雕像。",
+      "先沿中轴线参观主要殿堂，再依当日指引前往供奉玉佛的殿阁，最后沿两侧回廊走回入口。",
+      "这里仍有日常法会。入殿请轻声，遇到禁止拍照的标志就收起相机。"
+    ],
+    "hant": [
+      "玉佛禪寺",
+      "玉佛禪寺始建於 1882 年，最早供奉的兩尊玉佛從緬甸經海路抵滬。一尊是高約 1.95 公尺的坐佛，另一尊是體型較小的臥佛。\n\n看臥佛時可留意材質。寺中另有一尊較大的臥佛，是新加坡信眾捐贈的大理石雕像。",
+      "先沿中軸線參觀主要殿堂，再依當日指引前往供奉玉佛的殿閣，最後沿兩側迴廊走回入口。",
+      "這裡仍有日常法會。入殿請輕聲，遇到禁止拍照的標誌就收起相機。"
+    ],
+    "en": [
+      "Jade Buddha Temple",
+      "The temple was founded in 1882 to house two jade Buddhas brought by sea from Myanmar. One is a seated figure nearly two metres tall. The other is a smaller reclining Buddha.\n\nLook closely at the reclining figures. A second, much larger reclining Buddha, donated from Singapore, is carved from marble.",
+      "Follow the central axis through the main halls, then use the signs to find the jade figures and return along a side corridor.",
+      "This is a working temple. Keep voices low in the halls and follow the posted photography rules."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Jade_Buddha_Temple"
+    ]
+  },
+  {
+    "id": "shmuseum",
+    "city": "shanghai",
+    "theme": "museum",
+    "district": "huangpu",
+    "hours": "2–3",
+    "related": [
+      "nanroad",
+      "bund",
+      "yuyuan"
+    ],
+    "zh": [
+      "上海博物馆人民广场馆",
+      "上海博物馆创立于 1952 年，人民广场馆于 1996 年开馆。建筑师邢同和取意于古代青铜鼎，用圆形屋顶和方形基座表现「天圆地方」。\n\n走进「世界树之巅」特展，可以从美洲古文明的器物看当地人如何理解自然、城市与信仰。",
+      "先在广场看建筑外观，入馆后对照展厅地图和时间线，挑一两个文明深入参观。离馆后可以步行到南京路。",
+      "购票前确认馆址为人民广场馆。要看中国古代青铜器等常设展，请另查上海博物馆东馆的展览安排。"
+    ],
+    "hant": [
+      "上海博物館人民廣場館",
+      "上海博物館創立於 1952 年，人民廣場館於 1996 年開館。建築師邢同和取意於古代青銅鼎，用圓形屋頂和方形基座表現「天圓地方」。\n\n走進「世界樹之巔」特展，可以從美洲古文明的器物看當地人如何理解自然、城市與信仰。",
+      "先在廣場看建築外觀，入館後對照展廳地圖和時間線，挑一兩個文明深入參觀。離館後可以步行到南京路。",
+      "購票前確認館址為人民廣場館。要看中國古代青銅器等常設展，請另查上海博物館東館的展覽安排。"
+    ],
+    "en": [
+      "Shanghai Museum, People’s Square",
+      "Shanghai Museum opened in 1952. For its People’s Square building, completed in 1996, architect Xing Tonghe drew on an ancient bronze vessel called a ding. The round roof and square base evoke a circular sky above a square earth.\n\nInside, the exhibition On Top of the World Tree explores how ancient cultures of the Americas understood nature, cities and belief through the objects they made.",
+      "Take in the architecture from the square. Inside, use the gallery map and timeline to choose a civilisation or two to explore in depth. Nanjing Road is a short walk away.",
+      "Check that your ticket is for People’s Square. For permanent displays such as ancient Chinese bronzes, look up the programme at Shanghai Museum East."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Shanghai_Museum"
+    ]
+  },
+  {
+    "id": "watertown",
+    "city": "shanghai",
+    "theme": "street",
+    "district": "qingpu",
+    "hours": "3–5",
+    "related": [
+      "yuyuan",
+      "citygod",
+      "bund"
+    ],
+    "zh": [
+      "朱家角古镇",
+      "朱家角因米粮和布匹交易而兴盛。沿河除了民宅，还留有米行、钱庄和清代邮局的旧址，可以循著这些店面读出水乡的商贸史。\n\n登上五孔石拱的放生桥，能看见游船穿过两岸的白墙黑瓦。转进北大街，两侧屋簷几乎在头顶相接。",
+      "先登放生桥看河面，再沿北大街慢慢走进小巷。想换个角度看古镇，可到码头选一段水路。",
+      "从上海市区前往要预留往返时间。进镇、参观收费景点和搭乘游船的费用分开计算。"
+    ],
+    "hant": [
+      "朱家角古鎮",
+      "朱家角因米糧和布匹交易而興盛。沿河除了民宅，還留有米行、錢莊和清代郵局的舊址，可以循著這些店面讀出水鄉的商貿史。\n\n登上五孔石拱的放生橋，能看見遊船穿過兩岸的白牆黑瓦。轉進北大街，兩側屋簷幾乎在頭頂相接。",
+      "先登放生橋看河面，再沿北大街慢慢走進小巷。想換個角度看古鎮，可到碼頭選一段水路。",
+      "從上海市區前往要預留往返時間。進鎮、參觀收費景點和搭乘遊船的費用分開計算。"
+    ],
+    "en": [
+      "Zhujiajiao Water Town",
+      "Rice and textiles brought prosperity to Zhujiajiao. The old rice shops, banks and a Qing dynasty post office offer clues to how goods, money and letters once moved through the water town.\n\nFrom the five arches of Fangsheng Bridge, watch boats pass between whitewashed houses. On North Street the eaves almost meet above the lane.",
+      "Cross the bridge for a view along the water, then follow North Street into the side lanes. For a different angle, choose a boat route at one of the piers.",
+      "Allow for the journey from central Shanghai. Individual attractions and boat rides are charged separately from access to the town."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Zhujiajiao"
+    ]
+  },
+  {
+    "id": "shtower",
+    "city": "shanghai",
+    "theme": "modern",
+    "district": "pudong",
+    "hours": "1–1.5",
+    "related": [
+      "pudong",
+      "pearl",
+      "bund"
+    ],
+    "zh": [
+      "上海中心大厦",
+      "上海中心大厦高 632 公尺，外观像一整座螺旋形玻璃塔。其实内部由九段圆筒状楼体上下叠合，内外两层玻璃幕墙之间还留出了空中庭院。\n\n从 118 层的上海之巅观光厅往下看，金茂大厦层层收窄的塔顶与环球金融中心的梯形开口清晰可辨。",
+      "上楼后先找东方明珠和外滩的方向，再沿玻璃窗绕行一周。日落时段可多留一点时间看两岸亮灯。",
+      "高层视野容易受低云影响，买票前可先确认能见度。观光入口与办公入口分开。"
+    ],
+    "hant": [
+      "上海中心大廈",
+      "上海中心大廈高 632 公尺，外觀像一整座螺旋形玻璃塔。其實內部由九段圓筒狀樓體上下疊合，內外兩層玻璃幕牆之間還留出了空中庭院。\n\n從 118 層的上海之巔觀光廳往下看，金茂大廈層層收窄的塔頂與環球金融中心的梯形開口清晰可辨。",
+      "上樓後先找東方明珠和外灘的方向，再沿玻璃窗繞行一周。日落時段可多留一點時間看兩岸亮燈。",
+      "高層視野容易受低雲影響，買票前可先確認能見度。觀光入口與辦公入口分開。"
+    ],
+    "en": [
+      "Shanghai Tower",
+      "Shanghai Tower rises 632 metres. Inside its twisting glass skin sit nine cylindrical sections stacked one above another. The space between the inner and outer glass walls makes room for a series of elevated atriums.\n\nFrom the 118th-floor observatory, look down for the stepped crown of Jin Mao Tower and the trapezoidal opening in the Shanghai World Financial Center.",
+      "Find the Oriental Pearl Tower and the Bund first. Follow the windows around the observation floor and leave time for the city lights if you visit at sunset.",
+      "Low cloud can hide the view. Check visibility before buying a ticket and follow signs for the observatory entrance."
+    ],
+    "reading": [
+      "https://en.wikipedia.org/wiki/Shanghai_Tower"
+    ]
+  }
+]

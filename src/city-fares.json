@@ -1,0 +1,390 @@
+{
+  "army": {
+    "source": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
+    "rows": [
+      [
+        [
+          "博物院门票",
+          "博物院門票",
+          "Museum admission"
+        ],
+        120
+      ]
+    ],
+    "note": [
+      "当日可参观兵马俑博物馆和丽山园，两地之间有免费摆渡车。",
+      "當日可參觀兵馬俑博物館和麗山園，兩地之間有免費接駁車。",
+      "The ticket covers the Terracotta Warriors Museum and Lishan Garden on the same day. A free shuttle connects the two sites."
+    ]
+  },
+  "bell": {
+    "source": "https://xadrc.xa.gov.cn/xxgk/zfwj/bmwj/5d8a610b65cbd85823067994.html",
+    "rows": [
+      [
+        [
+          "钟楼登楼",
+          "鐘樓登樓",
+          "Bell Tower entry"
+        ],
+        30
+      ]
+    ],
+    "note": [
+      "在广场欣赏钟楼外观免费。",
+      "在廣場欣賞鐘樓外觀免費。",
+      "You can view the tower from the square for free."
+    ]
+  },
+  "xawall": {
+    "source": "https://qjxq.xa.gov.cn/zwgk/ndzdxxgk/jytabl/1958091978013503489.html",
+    "rows": [
+      [
+        [
+          "登城门票",
+          "登城門票",
+          "City wall entry"
+        ],
+        54
+      ]
+    ],
+    "note": [
+      "在城墙上租自行车需另付费。",
+      "在城牆上租自行車需另付費。",
+      "Bicycle rental on the wall costs extra."
+    ]
+  },
+  "goose": {
+    "source": "https://xa.bendibao.com/tour/201876/65481.shtm",
+    "rows": [
+      [
+        [
+          "大慈恩寺入寺",
+          "大慈恩寺入寺",
+          "Da Ci’en Temple entry"
+        ],
+        10
+      ],
+      [
+        [
+          "大雁塔登塔（另购）",
+          "大雁塔登塔（另購）",
+          "Pagoda climb (extra)"
+        ],
+        25
+      ]
+    ],
+    "note": [
+      "大雁塔在寺内，登塔票需入寺后现场购买。",
+      "大雁塔在寺內，登塔票需入寺後現場購買。",
+      "The pagoda is inside the temple grounds. Buy a separate ticket there to climb it."
+    ]
+  },
+  "huaqing": {
+    "source": "https://www.hqpalaceglobal.com/zh-CN/guide",
+    "rows": [
+      [
+        [
+          "景区门票",
+          "景區門票",
+          "Admission"
+        ],
+        120
+      ]
+    ],
+    "note": [
+      "《长恨歌》实景演出另售门票。",
+      "《長恨歌》實景演出另售門票。",
+      "The outdoor show The Song of Everlasting Sorrow requires a separate ticket."
+    ]
+  },
+  "shaanxi": {
+    "source": "https://www.sxhm.com/Site/",
+    "rows": [
+      [
+        [
+          "本馆常设展",
+          "本館常設展",
+          "Main museum permanent galleries"
+        ],
+        0
+      ]
+    ],
+    "note": [
+      "须提前实名预约，部分特展另收费。",
+      "須提前實名預約，部分特展另收費。",
+      "Book in advance using the name on your ID. Some special exhibitions cost extra."
+    ]
+  },
+  "muslim": {
+    "source": "https://xa.bendibao.com/tour/3ri/",
+    "rows": [
+      [
+        [
+          "街区步行",
+          "街區步行",
+          "Street access"
+        ],
+        0
+      ]
+    ]
+  },
+  "tang": {
+    "source": "https://xa.bendibao.com/xiuxian/2020914/78554.shtm",
+    "rows": [
+      [
+        [
+          "街区步行",
+          "街區步行",
+          "Street access"
+        ],
+        0
+      ]
+    ],
+    "note": [
+      "步行街免费开放，剧场演出另售门票。",
+      "步行街免費開放，劇場演出另售門票。",
+      "The pedestrian street is free to explore. Theatre shows are ticketed separately."
+    ]
+  },
+  "xadrum": {
+    "source": "https://xadrc.xa.gov.cn/xxgk/zfwj/bmwj/5d8a610b65cbd85823067994.html",
+    "rows": [
+      [
+        [
+          "鼓楼登楼",
+          "鼓樓登樓",
+          "Drum Tower entry"
+        ],
+        30
+      ]
+    ],
+    "note": [
+      "在广场欣赏鼓楼外观免费。",
+      "在廣場欣賞鼓樓外觀免費。",
+      "You can view the tower from the square for free."
+    ]
+  },
+  "pagoda": {
+    "source": "https://www.xabwy.com/showtwo.html?id=1373",
+    "rows": [
+      [
+        [
+          "博物馆和小雁塔园区",
+          "博物館和小雁塔園區",
+          "Museum and pagoda grounds"
+        ],
+        0
+      ]
+    ],
+    "note": [
+      "请提前实名预约，按预约时段携带本人有效证件入园。",
+      "請提前實名預約，按預約時段攜帶本人有效證件入園。",
+      "Reserve a time slot in advance and bring the ID you used to book."
+    ]
+  },
+  "bund": {
+    "source": "https://english.shanghai.gov.cn/en-ScenicSpots/20231205/584672cc6d044eabb5f7f6fc9049a19f.html",
+    "rows": [
+      [
+        [
+          "滨江步道",
+          "濱江步道",
+          "Riverside promenade"
+        ],
+        0
+      ]
+    ],
+    "note": [
+      "黄浦江游船另售船票。",
+      "黃浦江遊船另售船票。",
+      "Huangpu River cruises are ticketed separately."
+    ]
+  },
+  "yuyuan": {
+    "source": "https://english.shanghai.gov.cn/en-ScenicSpots/20231205/dc76893b94c248d195eaf7f4d44c6597.html",
+    "periods": [
+      [
+        "4–6 月、9–11 月",
+        "4–6 月、9–11 月",
+        "Apr–Jun, Sep–Nov"
+      ],
+      [
+        "7–8 月、12–3 月",
+        "7–8 月、12–3 月",
+        "Jul–Aug, Dec–Mar"
+      ]
+    ],
+    "rows": [
+      [
+        [
+          "园林门票",
+          "園林門票",
+          "Garden entry"
+        ],
+        40,
+        30
+      ]
+    ],
+    "note": [
+      "此票用于参观古典园林。附近的豫园商城在园外。",
+      "此票用於參觀古典園林。附近的豫園商城在園外。",
+      "This ticket covers the classical garden. The nearby Yuyuan Bazaar is outside the garden walls."
+    ]
+  },
+  "pearl": {
+    "source": "https://cmp.whlyj.sh.gov.cn/CMP/tpr_view.ac?id=592701fb6aa846b8a2736cef3e17709e",
+    "rows": [
+      [
+        [
+          "二球联票",
+          "二球聯票",
+          "Two-sphere ticket"
+        ],
+        199
+      ]
+    ],
+    "note": [
+      "如需参观第三球或在旋转餐厅用餐，请另选票种。",
+      "如需參觀第三球或在旋轉餐廳用餐，請另選票種。",
+      "Choose a different ticket for the third sphere or a meal at the revolving restaurant."
+    ]
+  },
+  "pudong": {
+    "source": "https://sh.bendibao.com/jingdian/lujiazui/",
+    "rows": [
+      [
+        [
+          "街区步行",
+          "街區步行",
+          "Street access"
+        ],
+        0
+      ]
+    ],
+    "note": [
+      "沿江步道免费，高楼观景台单独售票。",
+      "沿江步道免費，高樓觀景台單獨售票。",
+      "The waterfront is free to explore. Each tower sells its own observation deck tickets."
+    ]
+  },
+  "nanroad": {
+    "source": "https://english.shanghai.gov.cn/en-ScenicSpots/20231226/45172d56a204477195888159d4698ac8.html",
+    "rows": [
+      [
+        [
+          "街区步行",
+          "街區步行",
+          "Street access"
+        ],
+        0
+      ]
+    ]
+  },
+  "citygod": {
+    "source": "https://www.chinatriphandbook.com/en/shanghai/attractions/city-god-temple",
+    "rows": [
+      [
+        [
+          "城隍庙入庙",
+          "城隍廟入廟",
+          "Temple entry"
+        ],
+        10
+      ],
+      [
+        [
+          "老城厢街巷",
+          "老城廂街巷",
+          "Old City streets"
+        ],
+        0
+      ]
+    ],
+    "note": [
+      "入庙票价参考旅游指南，请以现场公示为准。节庆活动可能另行售票。",
+      "入廟票價參考旅遊指南，請以現場公告為準。節慶活動可能另行售票。",
+      "The temple price is a guidebook estimate. Check the posted rate on arrival. Festival events may require a separate ticket."
+    ],
+    "prefix": [
+      "参考价",
+      "參考價",
+      "Est."
+    ]
+  },
+  "jade": {
+    "source": "https://www.yufotemple.com/view/2430",
+    "rows": [
+      [
+        [
+          "平日入寺",
+          "平日入寺",
+          "Regular temple entry"
+        ],
+        0
+      ]
+    ],
+    "note": [
+      "农历除夕夜及正月初一至十五不适用平日免票政策，请查阅寺院当年公告。",
+      "農曆除夕夜及正月初一至十五不適用平日免票政策，請查閱寺院當年公告。",
+      "For Lunar New Year’s Eve evening and the first 15 days of the lunar year, check the temple’s holiday admission notice."
+    ]
+  },
+  "shmuseum": {
+    "source": "https://english.shanghai.gov.cn/en-ShanghaiNow-ArtCulture-onView/20261215/7f3edb1bf6b74414bfdfccb687daf373.html",
+    "rows": [
+      [
+        [
+          "美洲古代文明大展标准票",
+          "美洲古代文明大展標準票",
+          "Ancient Americas exhibition ticket"
+        ],
+        148
+      ]
+    ],
+    "note": [
+      "2026 年 7 月 9 日至 2027 年 11 月 14 日，人民广场馆仅开放此特展，入馆须购票。",
+      "2026 年 7 月 9 日至 2027 年 11 月 14 日，人民廣場館僅開放此特展，入館須購票。",
+      "From 9 July 2026 to 14 November 2027, the People’s Square branch hosts only this special exhibition. Admission requires a ticket."
+    ]
+  },
+  "watertown": {
+    "source": "https://www.zhujiajiao.com/cn/questions/",
+    "rows": [
+      [
+        [
+          "古镇街巷",
+          "古鎮街巷",
+          "Old town streets"
+        ],
+        0
+      ],
+      [
+        [
+          "三景点联票",
+          "三景點聯票",
+          "Three-site pass"
+        ],
+        60
+      ]
+    ],
+    "note": [
+      "联票含课植园、和心园和上海市鹤龙美术馆。游船另收费。",
+      "聯票含課植園、和心園和上海市鶴龍美術館。遊船另收費。",
+      "The pass covers Kezhi Garden, Hexin Garden and Shanghai Helong Art Museum. Boat rides cost extra."
+    ]
+  },
+  "shtower": {
+    "source": "https://english.shanghai.gov.cn/en-ShanghaiMust-Visit/20261211/0bb9ab75754d46f3a9aa697abfbdd8f4.html",
+    "from": true,
+    "rows": [
+      [
+        [
+          "上海之巅观光厅",
+          "上海之巔觀光廳",
+          "Top of Shanghai observation deck"
+        ],
+        180
+      ]
+    ]
+  }
+}

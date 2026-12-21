@@ -1,0 +1,7 @@
+The Linghang webfont files are character subsets of these open fonts.
+The original variable font weights are preserved. Other characters fall back to system fonts.
+Each font is distributed under the SIL Open Font License, version 1.1.
+
+linghang-sc.woff2    Noto Sans SC    https://github.com/google/fonts/tree/main/ofl/notosanssc    notosanssc-license.txt
+linghang-tc.woff2    Noto Sans TC    https://github.com/google/fonts/tree/main/ofl/notosanstc    notosanstc-license.txt
+linghang-latin.woff2 Source Sans 3   https://github.com/google/fonts/tree/main/ofl/sourcesans3  sourcesans3-license.txt

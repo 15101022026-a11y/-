@@ -1,13 +1,13 @@
 // Operator's product 81825942. The detailed stops and poster agree on Days 2–3.
 // The short Trip.com day summaries still describe an older itinerary.
-// Reference only: MY storefront on 16 Dec 2026, two adults, taxes and fees included.
+import {adultMYR} from './departures.mjs';
 export const tour = {
   id: '81825942',
   city: 'beijing',
   url: 'https://my.trip.com/package-tours/detail/81825942?city=1&locale=en_my',
   days: 5,
-  price: 'RM 1,519',
-  keywords: '京剧 京劇 京剧团 京剧小团 戏曲 小团 小團 京剧后台 后台 梅兰芳 梅蘭芳 梅兰芳大剧院 首钢园 首鋼園 什刹海 什剎海 鸟巢 水立方 天安门 八达岭 跟团 英文导游 opera performance small group backstage shougang park shichahai mei lanfang grand theatre theater badaling tiananmen olympic bird nest water cube',
+  price: 'RM ' + adultMYR.toLocaleString('en-US'),
+  keywords: '京剧 京劇 京剧团 京剧小团 戏曲 小团 小團 京剧后台 后台 梅兰芳 梅蘭芳 梅兰芳大剧院 首钢园 首鋼園 什刹海 什剎海 鸟巢 水立方 天安门 八达岭 跟团 英文导游 opera performance small group backstage shougang park shichahai mei lanfang grand theatre theater badaling tiananmen olympic bird nest water cube 京劇團 京劇小團 戲曲 京劇後臺 後臺 梅蘭芳大劇院 鳥巢 天安門 八達嶺 跟團 英文導遊',
   en: {
     title: 'Beijing, Backstage',
     pageTitle: '5-Day Beijing Small Group Tour | Peking Opera, Forbidden City & Great Wall',
@@ -24,10 +24,10 @@ export const tour = {
     back: 'All journeys',
     read: 'View the 5-day tour',
     jump: 'Day by day',
-    book: 'Check dates on Trip.com',
+    book: 'Book now',
     rate: 'From', person: 'per person',
-    terms: 'Sample price for December 2026, based on two adults sharing a room. Taxes and fees included. Check your dates for the current fare.',
-    priceLabel: 'December 2026 guide price',
+    terms: 'Price per adult sharing a room with one other adult, including taxes and fees. Availability and prices are subject to confirmation.',
+    priceLabel: 'Guide price',
     schedule: 'Five days in Beijing',
     itinerary: [
       ['Arrive in Beijing', 'Meet your driver at Capital or Daxing airport, or at a participating Beijing railway station. A private car takes you to your hotel. The rest of the day is yours.'],
@@ -59,7 +59,7 @@ export const tour = {
     info: [
       ['Travelling with children', 'Children aged 2–11 share an adult’s bed by default and meals cost extra. Check the room options if you need a separate bed. Travellers under 18 must be accompanied by an adult.'],
       ['Forbidden City reservations', 'Entry requires a timed reservation under each traveller’s name. If tickets are unavailable or the museum closes, the operator lists a ticket refund, an introduction outside the palace and a visit to Jingshan Park.'],
-      ['Transfers and booking terms', 'Private transfers cover Beijing Capital (PEK), Daxing (PKX) and the Beijing, West, South, North, East, Chaoyang and Fengtai railway stations. Transfers are driver-only. Check the final hotel, route, traveller restrictions and cancellation terms for your dates on Trip.com.']
+      ['Transfers and booking terms', 'Private transfers cover Beijing Capital (PEK), Daxing (PKX) and the Beijing, West, South, North, East, Chaoyang and Fengtai railway stations. Transfers are driver-only. Check the final hotel, route, traveller restrictions and cancellation terms for your dates with our team.']
     ]
   },
   zh: {
@@ -78,10 +78,10 @@ export const tour = {
     back: '全部行程',
     read: '查看五日行程',
     jump: '每日行程',
-    book: '去 Trip.com 查团期',
+    book: '立即预定',
     rate: '参考价', person: '每人起',
-    terms: '参考 2026 年 12 月部分团期，两位成人同住一间房，价格已含税费。实际报价以所选日期和人数为准。',
-    priceLabel: '2026 年 12 月参考价',
+    terms: '两位成人同住一间房的每人参考价，含税费。最终费用以所选班期和人数的实际报价为准。',
+    priceLabel: '成人参考价',
     schedule: '北京五日行程',
     itinerary: [
       ['抵达北京，专车接站', '抵达首都机场、大兴机场或指定火车站后，司机接你前往酒店。办理入住后自由活动，可以先在酒店附近走走。'],
@@ -113,7 +113,61 @@ export const tour = {
     info: [
       ['带孩子出行', '2 至 11 岁儿童默认与同行成人同床，餐费自理。如需单独床位，请在预订时确认房型和费用。未满 18 岁的游客需由成人陪同。'],
       ['故宫预约与闭馆安排', '故宫需实名分时预约。若未能预约或遇闭馆，按产品说明退还故宫门票费用，安排在入口处讲解并游览景山公园。'],
-      ['接送范围及预订条件', '专车接送覆盖首都机场、大兴机场，以及北京站、西站、南站、北站、东站、朝阳站和丰台站。接送时仅有司机陪同。请在 Trip.com 核对所选团期的酒店、游览顺序、参团限制和退改规则。']
+      ['接送范围及预订条件', '专车接送覆盖首都机场、大兴机场，以及北京站、西站、南站、北站、东站、朝阳站和丰台站。接送时仅有司机陪同。请与我们核对所选团期的酒店、游览顺序、参团限制和退改规则。']
+    ]
+  },
+  hant: {
+    title: '北京，戲裡戲外',
+    pageTitle: '北京 5 天 4 晚小團遊｜梅蘭芳大劇院京劇後臺、故宮與長城',
+    lead: '在梅蘭芳大劇院，先到後臺近看演員勾勒臉譜，再入座看一場京劇。五天裡，還能穿過故宮的重重院落，沿什剎海逛胡同，登長城看山脊起伏。',
+    teaser: '走進梅蘭芳大劇院後臺看演員勾勒臉譜，漫步故宮和什剎海，再登長城。',
+    duration: '5 天 4 晚',
+    label: '北京 · 精品小團',
+    guests: '每團最多 9 人',
+    language: '可選中文或英文導遊',
+    transfer: '機場或火車站專車接送',
+    lodging: '北京連住 4 晚',
+    photo: '北京戲曲舞臺上身穿戲服的演員',
+    illustration: '京劇花臉與故宮金色屋頂相映的行程海報',
+    back: '全部行程',
+    read: '查看五日行程',
+    jump: '每日行程',
+    book: '立即預定',
+    rate: '參考價', person: '每人起',
+    terms: '兩位成人同住一間房的每人參考價，含稅費。最終費用以所選班期和人數的實際報價為準。',
+    priceLabel: '成人參考價',
+    schedule: '北京五日行程',
+    itinerary: [
+      ['抵達北京，專車接站', '抵達首都機場、大興機場或指定火車站後，司機接你前往酒店。辦理入住後自由活動，可以先在酒店附近走走。'],
+      ['穿過故宮，走進什剎海胡同', '先從外面欣賞天安門廣場周邊的建築，再走進故宮，參觀太和殿、乾清宮與御花園。下午到什剎海，沿著柳樹成蔭的湖岸漫步，再走進胡同。'],
+      ['從首鋼園到梅蘭芳大劇院', '上午逛首鋼園，看三高爐和冬奧滑雪大跳臺。下午到梅蘭芳大劇院，先跟著導覽人員走進後臺，近看演員勾勒臉譜，再入座欣賞京劇。每位遊客可獲贈一枚京劇臉譜徽章。'],
+      ['登長城，逛奧林匹克公園', '沿山脊走一段長城，遊覽慕田峪或八達嶺，具體以該團安排為準。下午回到市區，在奧林匹克公園看鳥巢和水立方外觀。'],
+      ['早餐後，專車送機或送站', '按返程航班或車次安排專車，從酒店前往機場或指定火車站。請提前確認出發時間和航廈或車站。']
+    ],
+    gallery: [
+      ['shichahai.jpg', '什剎海岸邊的垂柳與小船', '什剎海'],
+      ['opera-beijing.jpg', '北京戲曲演員的臉譜和頭飾', '京劇'],
+      ['autumn.jpg', '秋色裡沿山脊延伸的長城', '長城']
+    ],
+    fees: '費用說明',
+    included: '成人團費包含（12 歲及以上）',
+    includes: [
+      '北京四鑽酒店雙人房 4 晚，含 4 次早餐。酒店等級按 Trip.com 標準評定。',
+      '指定機場或火車站的專車接送及行程內用車。',
+      '遊覽期間的導遊服務，預訂時可選中文或英文。全程無強制購物。',
+      '行程所列景點的首道門票、京劇演出、後臺參觀及臉譜紀念徽章。'
+    ],
+    excluded: '需另行支付',
+    excludes: [
+      '出發地與北京之間的往返機票或火車票。',
+      '午餐、晚餐、飲品及自由活動期間的個人消費。',
+      '什剎海人力車、京劇戲服試穿等自選體驗。'
+    ],
+    notes: '預訂須知',
+    info: [
+      ['帶孩子出行', '2 至 11 歲兒童預設與同行成人同床，餐費自理。如需單獨床位，請在預訂時確認房型和費用。未滿 18 歲的遊客需由成人陪同。'],
+      ['故宮預約與閉館安排', '故宮需實名分時預約。若未能預約或遇閉館，按產品說明退還故宮門票費用，安排在入口處講解並遊覽景山公園。'],
+      ['接送範圍及預訂條件', '專車接送範圍包括首都機場、大興機場，以及北京站、西站、南站、北站、東站、朝陽站和豐台站。接送時僅有司機陪同。請與我們核對所選團期的酒店、遊覽順序、參團限制和取消與更改規定。']
     ]
   }
 };
