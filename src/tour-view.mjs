@@ -40,7 +40,7 @@ const text = {
   }
 };
 
-export function tourView({locale, assetBase, icon, escape, back, mark, language, links, product = tour}) {
+export function tourView({locale, assetBase, icon, escape, back, mark, language, navigation, product = tour}) {
   const t = copy[locale], s = product[locale], u = detail[locale], l = labels[locale], x = text[locale];
   const extra = product.extra === true;
   const lastDay = s.itinerary.length - 1;
@@ -168,8 +168,7 @@ export function tourView({locale, assetBase, icon, escape, back, mark, language,
   <header class="wrap journal-header" id="page-top">
     <a class="brand" data-return="main" href="../../" aria-label="${t.homeLabel}">${mark}</a>
     <nav aria-label="${t.navigation}" class="tour-links">
-      ${back}
-      ${links.map(([id,label]) => `<a data-return="${id}" href="../../#${id}">${label}</a>`).join('\n      ')}
+      ${navigation}
     </nav>
     ${language}
   </header>

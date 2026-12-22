@@ -1,6 +1,5 @@
 'use strict';
 
-const filters = [...document.querySelectorAll('[data-filter]')];
 const offers = [...document.querySelectorAll('[data-tour-offer]')];
 const offerGrid = document.querySelector('.tour-offers');
 const count = document.querySelector('#route-count');
@@ -239,6 +238,8 @@ for(const trigger of [searchDate,searchGuests]) {
 }
 window.addEventListener('resize',positionPanel);
 for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
+  // Inline panels must keep the next control still until its click is delivered.
+  if (finder?.open && e.target.closest('.hs-trigger,.search-button')) return;
   if(openPanel&&!openPanel.panel.contains(e.target)&&!openPanel.trigger.contains(e.target))closePanel();
 });
 searchForm.addEventListener('keydown',e=>{
@@ -278,6 +279,15 @@ for(const btn of searchForm.querySelectorAll('[data-hs-step]')){
 document.querySelector('#hs-done').onclick=()=>closePanel(true);
 syncParty();
 
+function showCardDate(card, product, departure) {
+  const label = card.querySelector('.tour-date');
+  const day = departure || product.dates.find(d => d > currentDay);
+  label.hidden = !day;
+  if (!day) return;
+  label.textContent = (hant ? '出發日 ' : 'Departs ') + dateFormat(day, { year:'numeric', month:'short', day:'numeric' });
+}
+offers.forEach(card => showCardDate(card, productOf(card)));
+
 function updateTourLink(card,departure) {
   const link=card.querySelector('[data-tour]');
   const params=new URLSearchParams();
@@ -296,27 +306,28 @@ function updateTourLink(card,departure) {
   link.dataset.end=params.get('end')||'';
 }
 
-function showCards(filter) {
+function showCards() {
   const term = activeSearch?.term || '';
   const city = destinations.find(item => item.city && item.keys.includes(destinationKey(term)));
   const words = normalise(city ? city.keys[1] : term).split(' ').filter(word =>
     word && !/^(?:a|an|and|to|from|the|in|at|of|for|via|with|visit|see|explore|china|private|tours?|trips?|itinerar(?:y|ies)|[从從至到与與和])$/.test(word));
-  filters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
   let hasKeywordMatch = false;
   offers.forEach((card,i)=>{
     const product = productOf(card);
-    const match = (filter==='all' || card.dataset.group===filter) &&
-      (city ? card.id.split('-').includes(city.keys[1]) : words.every(word=>matches(word,index[i],card.dataset.days)));
+    const match = city ? card.id.split('-').includes(city.keys[1])
+      : words.every(word=>matches(word,index[i],card.dataset.days));
     if(match)hasKeywordMatch=true;
     const departure=firstDeparture(product,activeSearch);
     card.hidden = !match || Boolean(activeSearch && (!eligible(product,activeSearch.people) ||
       (activeSearch.date && !departure)));
+    showCardDate(card,product,departure);
     updateTourLink(card,departure);
   });
   const visibleCount = offers.filter(offer => !offer.hidden).length;
   if (offerGrid) {
     offerGrid.hidden = visibleCount === 0;
     offerGrid.dataset.visible = visibleCount;
+    offerGrid.scrollLeft = 0;
   }
   searchTerm.textContent = activeSearch ? [term,rangeText(activeSearch.date,activeSearch.end,true),partyLabel(activeSearch.people)].filter(Boolean).join(' · ') : '';
   report.hidden = !activeSearch;
@@ -336,9 +347,11 @@ function closeSuggestions() {
 
 function showSuggestions() {
   const value = destinationKey(query.value);
-  if (!value) return closeSuggestions();
-  const results = destinations.filter(entry => entry.keys.some(key => key.startsWith(value)))
-    .sort((a,b) => Number(b.keys.includes(value)) - Number(a.keys.includes(value)));
+  if (!value && !finder) return closeSuggestions();
+  const results = value ? destinations.filter(entry => entry.keys.some(key => key.startsWith(value)))
+    .sort((a,b) => Number(b.keys.includes(value)) - Number(a.keys.includes(value)))
+    : ['beijing','xian','shanghai','greatwall','terracottaarmy','pekingopera']
+      .map(place => destinations.find(entry => entry.keys.includes(place))).filter(Boolean);
   choices.forEach((button, i) => {
     const item = results[i];
     button.hidden = !item;
@@ -351,7 +364,7 @@ function showSuggestions() {
   const bounds = searchForm.getBoundingClientRect();
   const below = window.innerHeight - bounds.bottom;
   const above = bounds.top;
-  suggestions.classList.toggle('above', below < 305 && above > below);
+  suggestions.classList.toggle('above', !finder?.open && below < 305 && above > below);
   suggestions.hidden = false;
   suggestions.scrollTop = 0;
   query.setAttribute('aria-expanded', 'true');
@@ -378,17 +391,41 @@ function focusTrips() {
   trips.scrollIntoView({ block: 'start' });
 }
 
-function setFilter(filter) {
-  closePanel();
-  closeSuggestions();
-  showCards(filter);
+// Keep a single search form, including its date range and guest count, across layouts.
+const finder = document.querySelector('#mobile-finder');
+if (finder) {
+  const compact = matchMedia('(max-width: 760px)');
+  const dock = searchForm.parentElement;
+  const restore = () => {
+    closeSuggestions();
+    closePanel();
+    dock.append(searchForm);
+  };
+  finder.addEventListener('close', restore);
+  finder.addEventListener('cancel', event => {
+    if (openPanel || !suggestions.hidden) {
+      event.preventDefault();
+      closeSuggestions();
+      closePanel(true);
+    }
+  });
+  finder.querySelector('.close-finder').addEventListener('click', () => finder.close());
+  compact.addEventListener('change', () => { if (finder.open) finder.close(); });
+  document.querySelectorAll('[data-find-tour]').forEach(button => button.addEventListener('click', () => {
+    if (compact.matches) {
+      finder.append(searchForm);
+      finder.showModal();
+    }
+    query.focus({preventScroll:true});
+    showSuggestions();
+  }));
 }
-
 query.addEventListener('focus', showSuggestions);
 query.addEventListener('click', showSuggestions);
 query.addEventListener('input', showSuggestions);
 for (const eventType of ['pointerdown', 'focusin']) {
   document.addEventListener(eventType, event => {
+    if (finder?.open && event.target.closest('.hs-trigger,.search-button')) return;
     if (event.target !== query && !suggestions.contains(event.target)) closeSuggestions();
   });
 }
@@ -421,53 +458,97 @@ searchForm.addEventListener('submit', event => {
   event.preventDefault();
   closeSuggestions();
   closePanel();
+  if (finder?.open) finder.close();
   activeSearch = {...searchState,term:query.value.trim()};
-  showCards('all');
+  showCards();
   focusTrips();
 });
 
-filters.forEach((button) => button.addEventListener('click', () => setFilter(button.dataset.filter)));
 document.querySelectorAll('[data-reset-search]').forEach(button => button.addEventListener('click', () => {
   activeSearch = null;
   query.value = '';
   searchState.people = 2;
   syncParty();
   setDeparture('');
-  setFilter('all');
+  closePanel();
+  closeSuggestions();
+  showCards();
   focusTrips();
 }));
 
-function setupGallery() {
-  const slides = [...document.querySelectorAll('.hero-slide[data-slide]')];
-  if (slides.length < 2) return;
-  const dots = document.querySelectorAll('[data-slide-to]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let activeSlide = 0;
-  let timer;
+// A real photo stays on screen while the next shot loads. Never fade to a blank frame.
+function setupHeroScenes() {
+  const gallery = document.querySelector('.hero .gallery');
+  const scenes = [...gallery.querySelectorAll('.hero-scene')];
+  if (scenes.length < 2 || navigator.connection?.saveData) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = scenes[0];
+  let inView = false;
+  let running = false;
+  let timer, fadeTimer, generation = 0;
 
-  function scheduleSlide() {
+  function finishCut() {
+    clearTimeout(fadeTimer);
+    const previous = gallery.querySelector('.is-leaving');
+    previous?.classList.remove('is-leaving');
+    previous?.pause?.();
+  }
+  function queueScene() {
+    const next = scenes[(scenes.indexOf(current) + 1) % scenes.length];
+    if (next instanceof HTMLVideoElement && !next.error) next.preload = 'auto';
+    timer = setTimeout(advance, Number(current.dataset.hold));
+  }
+  async function advance() {
+    const run = generation;
+    const index = scenes.indexOf(current);
+    for (let step = 1; step < scenes.length; step++) {
+      const next = scenes[(index + step) % scenes.length];
+      if (next instanceof HTMLVideoElement) {
+        if (next.error || next.readyState < 2) continue;
+        next.muted = true;
+        next.currentTime = 0;
+        try { await next.play(); } catch { continue; }
+      } else if (!next.complete || !next.naturalWidth) continue;
+      if (run !== generation) {
+        next.pause?.();
+        return;
+      }
+      gallery.classList.add('has-cut');
+      current.classList.replace('is-current', 'is-leaving');
+      next.classList.add('is-current');
+      current = next;
+      fadeTimer = setTimeout(finishCut, 600);
+      break;
+    }
+    if (run === generation) queueScene();
+  }
+  function syncScenes() {
+    const show = inView && !document.hidden && !reduced.matches;
+    if (running === show) return;
+    running = show;
+    generation++;
     clearTimeout(timer);
-    if (reducedMotion.matches || document.hidden) return;
-    timer = setTimeout(() => selectSlide(activeSlide + 1), 4200);
+    finishCut();
+    gallery.classList.toggle('in-motion', running);
+    if (!show) {
+      current.pause?.();
+      gallery.classList.remove('has-cut');
+      current.classList.remove('is-current');
+      current = scenes[0];
+      current.classList.add('is-current');
+      return;
+    }
+    queueScene();
   }
-
-  function selectSlide(next) {
-    activeSlide = next % slides.length;
-    slides.forEach((slide, index) => {
-      slide.classList.toggle('is-active', index === activeSlide);
-      slide.setAttribute('aria-hidden', String(index !== activeSlide));
-    });
-    dots.forEach(dot => dot.setAttribute('aria-pressed', String(Number(dot.dataset.slideTo) === activeSlide)));
-    scheduleSlide();
-  }
-
-  dots.forEach(dot => dot.addEventListener('click', () => selectSlide(Number(dot.dataset.slideTo))));
-  reducedMotion.addEventListener?.('change', scheduleSlide);
-  document.addEventListener('visibilitychange', scheduleSlide);
-  scheduleSlide();
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .05;
+    syncScenes();
+  }, {threshold: .05});
+  visibility.observe(gallery);
+  reduced.addEventListener('change', syncScenes);
+  document.addEventListener('visibilitychange', syncScenes);
 }
-
-setupGallery();
+setupHeroScenes();
 
 // Editorial links still open the referenced itinerary without changing the tour list.
 const samples = [...document.querySelectorAll('dialog.sample-itinerary')];
@@ -493,27 +574,137 @@ function openLinkedItinerary() {
 openLinkedItinerary();
 window.addEventListener('hashchange', openLinkedItinerary);
 
+function setupExperienceBanner() {
+  const banner = document.getElementById('picks');
+  const groups = [...banner.querySelectorAll('.pick-group')];
+  const summaries = banner.querySelectorAll('.picks-summaries p');
+  const photos = groups.map(group => group.querySelector('.pick-panorama img'));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = 4600;
+  banner.style.setProperty('--pick-duration', duration + 'ms');
+  let current = 0;
+  let inView = false, hovered = false, keyboard = false;
+  let timer;
+
+  function select(index) {
+    if (index === current) return;
+    banner.querySelector('.is-previous')?.classList.remove('is-previous');
+    groups[current].classList.replace('is-current', 'is-previous');
+    summaries[current].classList.remove('is-current');
+    current = index;
+    banner.classList.add('has-switched');
+    groups[current].classList.add('is-current');
+    summaries[current].classList.add('is-current');
+  }
+
+  function advance() {
+    // Let lazy images finish loading without fading through a blank frame.
+    for (let step = 1; step < groups.length; step++) {
+      const index = (current + step) % groups.length;
+      if (!photos[index].naturalWidth || !photos[index].complete) continue;
+      select(index);
+      break;
+    }
+    timer = setTimeout(advance, duration);
+  }
+
+  function sync() {
+    const play = inView && !document.hidden && !reduced.matches && !navigator.connection?.saveData
+      && !hovered && !keyboard && !banner.querySelector('dialog[open]');
+    if (play === banner.classList.contains('is-playing')) return;
+    banner.classList.toggle('is-playing', play);
+    clearTimeout(timer);
+    if (play) timer = setTimeout(advance, duration);
+  }
+
+  groups.forEach((group, index) => {
+    const tile = group.querySelector('.pick-tile');
+    tile.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      hovered = true;
+      sync();
+      select(index);
+    });
+    tile.addEventListener('pointerleave', () => { hovered = false; sync(); });
+    tile.addEventListener('focus', () => {
+      keyboard = tile.matches(':focus-visible');
+      sync();
+      if (keyboard) select(index);
+    });
+    tile.addEventListener('blur', () => { keyboard = false; sync(); });
+    group.querySelector('dialog').addEventListener('close', sync);
+  });
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .2;
+    sync();
+  }, {threshold:.2});
+  observer.observe(banner);
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', sync);
+  return panel => {
+    sync();
+    select(groups.indexOf(panel.closest('.pick-group')));
+  };
+}
+
+// An experience can be opened from the banner or linked directly from a story.
+const matchExperienceBanner = setupExperienceBanner();
+const experiencePanels = [...document.querySelectorAll('.pick-dialog')];
+function showExperience(panel) {
+  if (panel.open) return;
+  panel.showModal();
+  matchExperienceBanner(panel);
+  panel.querySelector('ol').scrollTop = 0;
+}
+// Preserve links shared before the craft and tai chi collections were merged.
+const formerExperiences = new Map([
+  ['#picks-crafts', '#picks-folk'],
+  ['#picks-tai-chi', '#picks-wellness']
+]);
+function followExperience() {
+  const replacement = formerExperiences.get(location.hash);
+  if (replacement) history.replaceState(history.state, '', replacement);
+  const linked = experiencePanels.find(panel => '#' + panel.id === location.hash);
+  for (const panel of experiencePanels) if (panel.open && panel !== linked) panel.close();
+  if (!linked) return;
+  document.getElementById('picks').scrollIntoView({block:'center',behavior:'instant'});
+  showExperience(linked);
+}
 for (const tile of document.querySelectorAll('.pick-tile')) {
   const panel = document.getElementById(tile.getAttribute('aria-controls'));
-  tile.addEventListener('click', () => {
-    panel.showModal();
-    panel.querySelector('ol').scrollTop = 0;
+  tile.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (location.protocol !== 'about:' && location.hash !== tile.hash) {
+      history.pushState({experience: panel.id}, '', tile.hash);
+    }
+    showExperience(panel);
   });
   panel.querySelector('.pick-close').addEventListener('click', () => panel.close());
   panel.addEventListener('click', event => {
     if (event.target === panel) panel.close();
   });
-  for (const link of panel.querySelectorAll('a[href^="#"]')) {
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      const route = samples.find(dialog => '#' + dialog.id === link.hash);
-      if (!route) return;
-      event.preventDefault();
-      panel.close();
-      showSample(route);
-    });
-  }
+  panel.addEventListener('close', () => {
+    if (location.protocol !== 'about:' && location.hash === '#' + panel.id) {
+      // Unwind only the entry we added. Direct visitors stay in the collection.
+      if (history.state?.experience === panel.id) history.back();
+      else location.replace('#picks');
+      tile.focus({preventScroll:true});
+    }
+  });
 }
+if (location.protocol !== 'about:') {
+  window.addEventListener('hashchange', followExperience);
+  followExperience();
+}
+
+// Keep the trip brief editable and independent from the search once opened.
+document.querySelector('[data-service="private"]').addEventListener('click', () => {
+  const { places, dates, travellers } = document.getElementById('contact-form').elements;
+  places.value = query.value.trim();
+  dates.value = rangeText(searchState.date,searchState.end,true);
+  travellers.value = searchState.people;
+});
 
 const menu = document.querySelector('.menu');
 const navigation = document.querySelector('#navigation');

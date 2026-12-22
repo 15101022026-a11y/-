@@ -1,143 +1,129 @@
-// A dated editorial selection. Each suggestion points to an existing sample journey.
-export const picksYear = 2026;
-
+// Editorial experiences are independent of the tour catalogue and its departures.
 export const picksCopy = {
   en: {
-    nav: 'Travel picks',
-    edition: year => year + ' Collection',
-    title: 'China, <em>handpicked</em>',
-    intro: 'Explore three local favourites in each collection and find a trip that takes you there.',
-    close: 'Close recommendations',
-    route: (cities, days) => cities + ' · ' + days + '-day itinerary'
-  },
-  zh: {
-    nav: '旅行之选',
-    edition: year => year + ' 年度精选',
-    title: '领航<em>旅行之选</em>',
-    intro: '从老城漫步到广式早茶，每个主题精选三个去处，点开即可查看对应行程。',
-    close: '关闭推荐',
-    route: (cities, days) => cities + ' · ' + days + ' 天行程'
+    eyebrow: 'Local life',
+    title: 'Experience China in Depth',
+    close: 'Close experience guide'
   },
   hant: {
-    nav: '旅行之選',
-    edition: year => year + ' 年度精選',
-    title: '領航<em>旅行之選</em>',
-    intro: '從老城漫步到廣式早茶，每個主題精選三個去處，點開即可查看對應行程。',
-    close: '關閉推薦',
-    route: (cities, days) => cities + ' · ' + days + ' 天行程'
+    eyebrow: '在地生活',
+    title: '深度體驗中國',
+    close: '關閉體驗介紹'
   }
 };
 
-const beijing = 'beijing-4-days';
-const capitals = 'beijing-xian-7-days';
-const classic = 'beijing-xian-shanghai-9-days';
-const jiangnan = 'shanghai-suzhou-hangzhou-5-days';
-const southwest = 'chengdu-chongqing-6-days';
-const south = 'guangzhou-shenzhen-4-days';
-
 export const picks = [
   {
-    id: 'destinations', image: 'palace-roofs', width: 2048, height: 1367,
-    en: 'Destinations', zh: '目的地', hant: '目的地',
+    id: 'folk', image: 'pick-lion', width: 1920, height: 1440,
+    en: 'Folk arts', hant: '民俗與手作',
+    intro: {
+      en: 'Follow the drums through Quanzhou and watch a pair of dancers bring a lion to life.',
+      hant: '循著鼓聲走進泉州街巷，看兩位舞者如何合力舞出一頭活靈活現的獅子。'
+    },
+    cover: { image: 'pick-crafts', width: 1920, height: 1280 },
     items: [
       {
-        route: beijing,
-        en: ['Beijing', 'See the palace roofs from Jingshan after a morning in the Forbidden City. Save the next day for the Great Wall.'],
-        zh: ['北京', '上午逛故宫，下午登景山看连绵的金色屋顶。第二天留给慕田峪长城。'], hant: ['北京', '上午逛故宮，下午登景山看連綿的金色屋頂。第二天留給慕田峪長城。']
+        en: ['A carving workshop in Yunnan', 'Look closely at the grooves in a carved ornament. At the workbench, a craftsperson shows how a pattern takes shape, one fine line at a time.'],
+        hant: ['雲南・看細刻紋樣', '湊近工作檯，看師傅怎麼順著輪廓，一刀一刀刻出深淺不同的線條。把器物稍微轉個方向，原本平淡的花紋就有了光影。']
       },
       {
-        route: capitals,
-        en: ['Xi’an', 'Give the Terracotta Army a day of its own. The next morning, walk the old city walls before heading into the lanes below.'],
-        zh: ['西安', '留一天看兵马俑和博物馆。次日沿古城墙走一段，再到城墙下的小巷里逛逛。'], hant: ['西安', '留一天看兵馬俑和博物館。次日沿古城牆走一段，再到城牆下的小巷裡逛逛。']
+        en: ['A lion dance in Quanzhou', 'As the drums fall quiet, the lion blinks and tilts its head. Watch the two performers beneath the costume match their steps when the beat picks up again.'],
+        hant: ['泉州・看一場舞獅', '鼓聲一歇，獅子眨眨眼，歪頭打量圍觀的人。再聽鼓點響起，留意獅頭和獅尾的兩位舞者，如何踩著同一個節奏騰躍、落地。']
       },
       {
-        route: classic,
-        en: ['Shanghai', 'Start in the lanes around Yu Garden and reach the Bund as the towers across the river light up.'],
-        zh: ['上海', '从豫园一带的老街出发，傍晚走到外滩，看黄浦江对岸的高楼次第亮灯。'], hant: ['上海', '從豫園一帶的老街出發，傍晚走到外灘，看黃浦江對岸的高樓次第亮燈。']
+        en: ['Paper cutting in Shaanxi', 'Fold a sheet of red paper and snip out a few small shapes. The surprise comes when you unfold it and hold the repeating pattern up to a window.'],
+        hant: ['陝西・剪一幅窗花', '把紅紙對摺，沿著邊緣剪出幾個小缺口。最期待的是把紙慢慢攤開，迎著窗外的光，看一朵朵對稱的花樣連成一片。']
+      },
+      {
+        en: ['Behind the shadow screen in Xi’an', 'From the audience, a warrior gallops across a glowing screen. In a shadow puppetry workshop, take the rods yourself and see how a small turn of the wrist brings the figure to life.'],
+        hant: ['西安・走到皮影戲幕後', '隔著亮起的白幕，看武將策馬登場。換到幕後，在皮影工作坊試著握住操縱桿，手腕輕輕一轉，就能讓人物抬手、回頭。']
+      },
+      {
+        en: ['At the potter’s wheel in Jingdezhen', 'Sit at the wheel with a potter and feel a lump of clay turn between your palms. See how a slight change in pressure widens the rim of a small tea bowl.'],
+        hant: ['景德鎮・拉一只小茶碗', '坐在陶輪前，讓一團濕潤的瓷土在掌心轉動。跟著陶藝老師試試拉坯，指尖的力道稍一改變，茶碗的口沿就慢慢敞開。']
+      },
+      {
+        en: ['The language of Peking opera', 'An actor lifts a foot to cross a threshold that isn’t there. Try the gesture in a Beijing opera workshop, then watch how a glance and a flick of the sleeve set the scene.'],
+        hant: ['北京・學京劇身段', '舞臺上明明沒有門，演員一抬腳，觀眾就看見了門檻。跟著京劇老師試試開門、跨步和甩袖，看看眼神如何帶著動作走。']
       }
     ]
   },
   {
-    id: 'nature', image: 'pick-west-lake', width: 1400, height: 788,
-    en: 'Nature', zh: '自然风光', hant: '自然風光',
+    id: 'food', image: 'bj-duck', width: 2048, height: 1365,
+    en: 'Local food', hant: '在地美食',
+    intro: {
+      en: 'Roll crisp Beijing roast duck, spring onions and sweet bean sauce into a warm pancake.',
+      hant: '攤開一張溫熱的薄餅，抹一點甜麵醬，捲起剛片好的北京烤鴨和清脆蔥絲。'
+    },
     items: [
       {
-        route: jiangnan,
-        en: ['West Lake, Hangzhou', 'Walk a stretch of the Su Causeway, then pause for tea by the water before your train back to Shanghai.'],
-        zh: ['杭州 · 西湖', '沿苏堤走一段，在湖边坐下来喝杯茶，傍晚再乘高铁回上海。'], hant: ['杭州 · 西湖', '沿蘇堤走一段，在湖邊坐下來喝杯茶，傍晚再乘高鐵回上海。']
+        en: ['Wrap a roast duck pancake in Beijing', 'Taste a crisp piece of skin on its own, then spread sweet bean sauce on a warm pancake. Add a slice of duck, a few slivers of spring onion and cucumber, and roll it up.'],
+        hant: ['北京・捲一張烤鴨餅', '先單嚐一片剛切下的酥脆鴨皮。再攤開溫熱的薄餅，抹一點甜麵醬，放上鴨肉、蔥絲和小黃瓜條，捲起來一口咬下。']
       },
       {
-        route: beijing,
-        en: ['Mutianyu, Beijing', 'Take the cable car up for a view of the Great Wall winding over the wooded ridges. Choose a short walk between watchtowers.'],
-        zh: ['北京 · 慕田峪', '坐缆车上山，俯瞰长城在林间蜿蜒。挑两座相邻的敌楼，慢慢走过这段山脊。'], hant: ['北京 · 慕田峪', '坐纜車上山，俯瞰長城在林間蜿蜒。挑兩座相鄰的敵樓，慢慢走過這段山脊。']
+        en: ['Stretch belt noodles in Xi’an', 'In a noodle workshop, stretch a strip of dough between your hands and slap it against the worktop. Listen for the “biang” before the wide ribbons go into the pot.'],
+        hant: ['西安・親手扯一碗麵', '雙手捏住麵片兩端，邊拉邊往案板上一甩，聽聽那聲響亮的「biang」。寬麵煮好後，撒上辣椒與蒜末，淋一勺熱油，拌勻再吃。']
       },
       {
-        route: south,
-        en: ['Shenzhen Bay', 'Bring binoculars for a waterside walk. Leave time to look for birds along the shore as the tide changes.'],
-        zh: ['深圳 · 深圳湾', '沿海边散步，带上望远镜，在潮水涨落间找一找滩涂上的水鸟。'], hant: ['深圳 · 深圳灣', '沿海邊散步，帶上望遠鏡，在潮水漲落間找一找灘塗上的水鳥。']
+        en: ['Dim sum over tea in Guangzhou', 'Pick a tea for the table and order a few bamboo steamers to share. Start with translucent prawn dumplings, then try a fluffy barbecued pork bun while the next pot of tea brews.'],
+        hant: ['廣州・坐下來飲早茶', '先選一壺茶，再點幾籠大家分著吃的點心。從晶瑩的蝦餃吃到鬆軟的叉燒包，等茶壺續過一輪水，再慢慢挑下一道。']
       }
     ]
   },
   {
-    id: 'stays', image: 'shantang', width: 1200, height: 720,
-    en: 'Where to stay', zh: '住在哪里', hant: '住在哪裡',
+    id: 'nature', image: 'zhangjiajie', width: 1740, height: 979,
+    en: 'Nature walks', hant: '自然徒步',
+    intro: {
+      en: 'Walk beside Golden Whip Stream and look up between the sandstone peaks of Zhangjiajie.',
+      hant: '沿著金鞭溪走進張家界的林蔭，抬頭看砂岩石峰之間露出的一線天空。'
+    },
     items: [
       {
-        route: jiangnan,
-        en: ['Shantang Street, Suzhou', 'For a quieter look at the canals after dark, swap one night in Shanghai for a stay near the stone bridges of Shantang Street.'],
-        zh: ['苏州 · 山塘街', '想看水巷夜色，可以把上海的其中一晚改住山塘街附近，晚饭后沿河散步。'], hant: ['蘇州 · 山塘街', '想看水巷夜色，可以把上海的其中一晚改住山塘街附近，晚飯後沿河散步。']
+        en: ['Along Golden Whip Stream in Zhangjiajie', 'Follow the water through the forest at the foot of the sandstone pillars. Where the canopy opens, look up to see just how narrow the strip of sky is between the peaks.'],
+        hant: ['張家界・沿金鞭溪走進峰林', '沿著溪水走進林蔭，兩旁是拔地而起的砂岩石峰。走到樹冠疏開的地方，抬頭看看兩座山峰之間，天空被切成了多窄的一線。']
       },
       {
-        route: beijing,
-        en: ['Shichahai, Beijing', 'Stay on a side street a little way back from the lake for morning walks through the hutongs.'],
-        zh: ['北京 · 什刹海', '喜欢清晨的老北京，可以住在离湖畔稍远的胡同里，早起步行去吃早点。'], hant: ['北京 · 什剎海', '喜歡清晨的老北京，可以住在離湖畔稍遠的胡同裡，早起步行去吃早點。']
+        en: ['Through the tea hills of Hangzhou', 'Beyond West Lake, paths wind between neat rows of Longjing tea bushes. Walk above the village for a view of the terraces, then head back down for a cup of the local green tea.'],
+        hant: ['杭州・漫步龍井茶山', '離開西湖岸邊，順著茶村小徑往上走。從高處回望，一行行茶樹沿山坡彎出弧線。下山後找間茶舍，喝杯當地的龍井茶。']
       },
       {
-        route: southwest,
-        en: ['Jiefangbei, Chongqing', 'Choose a base near the metro for evenings around Hongyadong. Check which station exit leads to your hotel on this hilly stretch.'],
-        zh: ['重庆 · 解放碑', '想晚上去洪崖洞看灯，可以住在地铁站附近。山城坡多，订房前先问清楚哪个出口更顺路。'], hant: ['重慶 · 解放碑', '想晚上去洪崖洞看燈，可以住在地鐵站附近。山城坡多，訂房前先問清楚哪個出口更順路。']
+        en: ['A woodland climb in Beijing', 'At Fragrant Hills Park, climb stone steps past pines and garden pavilions. In autumn, the red leaves of the smoke trees stand out against the evergreen slopes.'],
+        hant: ['北京・登香山看秋色', '沿著石階穿過松林，走累了就在山亭歇腳，回望來時的小徑。入秋後，黃櫨的葉片逐漸轉紅，襯著常綠的松柏格外鮮明。']
       }
     ]
   },
   {
-    id: 'experiences', image: 'hongyadong', width: 1200, height: 888,
-    en: 'Things to do', zh: '特色体验', hant: '特色體驗',
+    id: 'wellness', image: 'pick-yoga', width: 1920, height: 2400,
+    en: 'Relax & Move', hant: '放鬆與活動',
+    intro: {
+      en: 'Try tai chi in the park at dawn or a lakeside yoga class.',
+      hant: '在晨光裡練一段太極，或在靜謐的湖畔上一堂瑜伽課。'
+    },
+    cover: { image: 'pick-taichi', width: 2048, height: 1365 },
     items: [
       {
-        route: southwest,
-        en: ['Hongyadong after dark', 'Head to the opposite bank of the Jialing River at dusk to see Chongqing’s hillside buildings light up, floor by floor.'],
-        zh: ['重庆 · 洪崖洞夜景', '日落前到嘉陵江对岸，隔江看依山而建的吊脚楼亮起一层层灯火。'], hant: ['重慶 · 洪崖洞夜景', '日落前到嘉陵江對岸，隔江看依山而建的吊腳樓亮起一層層燈火。']
+        en: ['Your first cloud hands', 'In a beginners’ session, follow the teacher’s hands as they trace slow circles. Watch how the weight shifts from one foot to the other and the whole group moves in time.'],
+        hant: ['從一招「雲手」開始', '跟著老師看雙手如何交替畫圓，再留意重心怎麼從一腳換到另一腳。起初只顧著看手，練上幾回，才發現腳步也有自己的節奏。']
       },
       {
-        route: jiangnan,
-        en: ['A garden walk in Suzhou', 'At the Humble Administrator’s Garden, look through the patterned windows to see how each opening frames a different view.'],
-        zh: ['苏州 · 园林漫步', '在拙政园沿回廊慢走，透过一扇扇形状各异的漏窗，看看窗外怎样换了一幅景。'], hant: ['蘇州 · 園林漫步', '在拙政園沿回廊慢走，透過一扇扇形狀各異的漏窗，看看窗外怎樣換了一幅景。']
+        en: ['Yoga by the water', 'Unroll a mat beside the lake for a gentle morning class. Between stretches, listen to the water and watch the first ripples break the reflection of the hills.'],
+        hant: ['湖畔晨間瑜伽', '清晨在水邊鋪開瑜伽墊，跟著老師緩緩伸展。動作之間停一會兒，聽聽水聲，看微風吹散湖面上的山影。']
       },
       {
-        route: southwest,
-        en: ['Panda morning in Chengdu', 'Visit the panda base in the morning, then slow down with a pot of tea near the Kuanzhai Alleys.'],
-        zh: ['成都 · 看熊猫，坐茶馆', '上午去熊猫基地，下午到宽窄巷子附近挑一家茶馆，坐下来慢慢喝茶。'], hant: ['成都 · 看熊貓，坐茶館', '上午去熊貓基地，下午到寬窄巷子附近挑一家茶館，坐下來慢慢喝茶。']
-      }
-    ]
-  },
-  {
-    id: 'food', image: 'dim-sum', width: 1280, height: 859,
-    en: 'Food & drink', zh: '当地美食', hant: '當地美食',
-    items: [
-      {
-        route: south,
-        en: ['Dim sum in Guangzhou', 'Order a basket of shrimp dumplings and a plate of silky rice rolls. Add a pot of tea and let breakfast run into lunch.'],
-        zh: ['广州 · 广式早茶', '点一笼虾饺、一碟肠粉，再泡一壶茶。早茶慢慢吃，给一家人留足聊天的时间。'], hant: ['廣州 · 廣式早茶', '點一籠蝦餃、一碟腸粉，再泡一壺茶。早茶慢慢吃，給一家人留足聊天的時間。']
+        en: ['A foot massage after a city walk', 'Settle into a reclining chair for a warm foot soak and a massage. Let the practitioner know how much pressure you prefer, then put your walking shoes aside for a little longer.'],
+        hant: ['逛完老街，歇腳做足浴', '沿街走了一下午，換上拖鞋，坐進躺椅泡泡腳。按摩開始前，先和師傅說說喜歡的力道，留點時間慢慢歇一會兒。']
       },
       {
-        route: capitals,
-        en: ['Hand-pulled noodles in Xi’an', 'After a walk on the city wall, try broad biangbiang noodles with garlic and a splash of sizzling chilli oil.'],
-        zh: ['西安 · 油泼扯面', '从城墙下来，找家面馆尝尝宽扯面。蒜末和辣椒面上浇一勺热油，趁热拌匀。'], hant: ['西安 · 油潑扯麵', '從城牆下來，找家麵館嘗嘗寬扯麵。蒜末和辣椒粉上澆一勺熱油，趁熱拌勻。']
+        en: ['The sweep of a tai chi sword', 'Watch a morning sword practice from the edge of the square. Follow the tassel at the hilt as it circles, trails behind the blade and comes to rest at the end of a movement.'],
+        hant: ['看太極劍收放', '站在晨練場邊，順著劍柄末端的劍穗看。轉身時，劍穗在空中劃出弧線，劍身已經停住，穗子還會輕輕晃動幾下。']
       },
       {
-        route: southwest,
-        en: ['Hotpot in Chengdu', 'Sharing a meal with different spice preferences? Ask for a divided pot with a mild broth on one side and a spicy broth on the other.'],
-        zh: ['成都 · 鸳鸯火锅', '同行的人吃辣程度不同，可以点一口鸳鸯锅，一边清汤，一边红汤，各自涮喜欢的食材。'], hant: ['成都 · 鴛鴦火鍋', '同行的人吃辣程度不同，可以點一口鴛鴦鍋，一邊清湯，一邊紅湯，各自涮喜歡的食材。']
+        en: ['An evening in the hot springs', 'In the hot spring towns of Tengchong, spend an unhurried evening at an outdoor pool. As dusk settles, steam rises through the trees and the hillside grows quiet.'],
+        hant: ['騰衝・傍晚泡溫泉', '把雲南騰衝的傍晚留給一池露天溫泉。天色漸暗，樹影和水氣交疊，白天熱鬧的山間也慢慢安靜下來。']
+      },
+      {
+        en: ['The snap of a folding fan', 'A tai chi fan routine alternates flowing turns with the sharp sound of fans opening together. In a workshop, try matching a single opening and closing movement to the music.'],
+        hant: ['聽太極扇一齊展開', '先是緩慢的轉身，接著整排扇子「啪」地同時打開。體驗課上，試著跟著樂聲完成一次開扇、合扇，感受快慢之間的變化。']
       }
     ]
   }

@@ -48,16 +48,23 @@ export function headerTools(locale, language, detail, icon) {
     </div>`;
 }
 
-export function contactDialog(locale, icon) {
+export function contactDialog(locale, icon, services = false) {
   const t = copy[locale];
+  const en = locale === 'en';
+  const plan = services ? `<fieldset id="private-plan" disabled hidden>
+        <legend class="sr-only">${en ? 'Private trip preferences' : '私人行程偏好'}</legend>
+        <label>${en ? 'Destinations' : '目的地'}<input name="places" maxlength="150" placeholder="${en ? 'Beijing, Xi’an, Shanghai…' : '北京、西安、上海…'}"></label>
+        <label>${en ? 'Travel dates' : '出發日期'}<input name="dates" maxlength="80" placeholder="${en ? 'Flexible' : '日期彈性'}"></label>
+        <label>${en ? 'Travellers' : '同行人數'}<input name="travellers" type="number" min="1" step="1" inputmode="numeric" placeholder="2"></label>
+      </fieldset>` : '';
   return `<dialog id="contact-dialog" aria-labelledby="contact-title" aria-describedby="contact-note">
     <div class="contact-heading">
       <h2 id="contact-title" tabindex="-1" autofocus>${t.contact}</h2>
       <button type="button" id="contact-close" aria-label="${t.close}">${icon('X',22)}</button>
     </div>
-    <p id="contact-note">${t.note}</p>
+    ${services ? '<p id="service-intro" hidden></p>\n    ' : ''}<p id="contact-note">${t.note}</p>
     <form id="contact-form" method="dialog" data-empty="${t.missing}" data-invalid="${t.invalid}">
-      <label>${t.name}<input type="text" name="contactName" autocomplete="name" maxlength="80" required></label>
+      ${plan ? plan + '\n      ' : ''}<label>${t.name}<input type="text" name="contactName" autocomplete="name" maxlength="80" required></label>
       <label>${t.email}<input type="email" name="contactEmail" autocomplete="email" maxlength="254" required></label>
       <label>${t.message}<textarea name="contactBody" rows="5" maxlength="2000" placeholder="${t.prompt}" required></textarea></label>
       <button type="submit" class="contact-primary">${t.preview}</button>

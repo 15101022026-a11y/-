@@ -5,8 +5,7 @@ import { tourView } from './src/tour-view.mjs';
 import { beijing } from './src/beijing.mjs';
 import { tours, hiddenTourIds } from './src/catalog.mjs';
 import { stories } from './src/stories.mjs';
-import { picks, picksYear, picksCopy } from './src/picks.mjs';
-import { galleryFor } from './src/gallery.mjs';
+import { picks, picksCopy } from './src/picks.mjs';
 import { travelFaq } from './src/travel-faq.mjs';
 import { headerTools, contactDialog } from './src/help.mjs';
 import { icons } from './src/icons.mjs';
@@ -120,12 +119,10 @@ function sampleDialog(route, locale, assets, edit, index) {
 
 function picksSection(locale, assets) {
   const labels = picksCopy[locale];
-  const tiles = picks.map((group) => {
+  const tiles = picks.map((group, i) => {
     const id = 'picks-' + group.id;
-    const art = `<img src="${assets}/${group.image}.jpg" alt="" width="${group.width}" height="${group.height}" loading="lazy" decoding="async">`;
+    const art = ({ image, width, height }) => `<img src="${assets}/${image}.jpg" alt="" width="${width}" height="${height}" loading="lazy" decoding="async">`;
     const list = group.items.map((pick, index) => {
-      const trip = routes.find(route => route.id === pick.route);
-      if (!trip) throw new Error('Unknown journey in ' + id + ': ' + pick.route);
       const [title, tip] = pick[locale];
       return `<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
               <meta itemprop="position" content="${index + 1}">
@@ -133,26 +130,25 @@ function picksSection(locale, assets) {
               <div>
                 <h4 itemprop="name">${escape(title)}</h4>
                 <p itemprop="description">${escape(tip)}</p>
-                <a href="#${trip.id}" aria-haspopup="dialog" aria-controls="${trip.id}">${escape(labels.route(trip[locale].cities, trip.days))}</a>
               </div>
             </li>`;
     }).join('\n            ');
-    return `<div class="pick-group" data-pick="${group.id}">
-        <button class="pick-tile" type="button" aria-haspopup="dialog" aria-controls="${id}">
-          <span class="pick-panorama">${art}</span>
+    return `<div class="pick-group${i === 0 ? ' is-current' : ''}" data-pick="${group.id}">
+        <a class="pick-tile" href="#${id}" aria-haspopup="dialog" aria-controls="${id}">
+          <span class="pick-panorama">${art(group)}</span>
           <span class="pick-caption">
             <span class="pick-name">${escape(group[locale])}</span>
             ${storyArrow}
           </span>
-        </button>
+        </a>
         <dialog class="pick-dialog" id="${id}" aria-labelledby="${id}-title">
           <div class="pick-sheet" itemscope itemtype="https://schema.org/ItemList">
             <div class="pick-cover">
-              ${art}
+              ${art(group.cover ?? group)}
               <h3 id="${id}-title" itemprop="name">${escape(group[locale])}</h3>
             </div>
             <button class="pick-close" type="button" aria-label="${labels.close}" autofocus>${icon('X',22)}</button>
-            <ol>
+            <ol tabindex="0" aria-labelledby="${id}-title">
             ${list}
             </ol>
           </div>
@@ -163,10 +159,12 @@ function picksSection(locale, assets) {
     <div class="wrap picks-layout">
       <div class="picks-intro">
         <div>
-          <span class="picks-edition">${labels.edition(picksYear)}</span>
-          <h2 id="picks-title">${labels.title}</h2>
+          <span class="picks-eyebrow">${escape(labels.eyebrow)}</span>
+          <h2 id="picks-title">${escape(labels.title)}</h2>
         </div>
-        <p>${labels.intro}</p>
+        <div class="picks-summaries">
+          ${picks.map((group, i) => `<p${i === 0 ? ' class="is-current"' : ''}>${escape(group.intro[locale])}</p>`).join('\n          ')}
+        </div>
       </div>
       <div class="picks-grid">
       ${tiles}
@@ -184,15 +182,8 @@ function storyTitle(title) {
 
 function storySection(locale, assets) {
   const zh = locale !== 'en';
-  const [cover, ...contents] = stories;
+  const [cover] = stories;
   const lead = cover[locale];
-  const items = contents.map(story => {
-    const s = story[locale];
-    return `<a class="story-link story-item" data-story="${story.slug}" href="./stories/${story.slug}/">
-          <div class="story-topic">${escape(s.category)}${storyArrow}</div>
-          <h3>${storyTitle(s.title)}</h3>
-        </a>`;
-  });
   return `<section class="wrap journal" id="stories" aria-labelledby="stories-title">
       <div class="journal-spread">
         <h2 id="stories-title">${zh ? '旅行故事' : 'Travel stories'}</h2>
@@ -208,9 +199,6 @@ function storySection(locale, assets) {
             <span class="story-read">${{ en: 'Read story', zh: '阅读全文', hant: '閱讀全文' }[locale]}${storyArrow}</span>
           </div>
         </a>
-      </div>
-      <div class="journal-list">
-        ${items.join('\n        ')}
       </div>
     </section>`;
 }
@@ -327,6 +315,7 @@ function hasDepartures(tour) {
 }
 
 function tourFeature(tour, locale, assets, beijingList = false) {
+  const landing = !beijingList;
   const prefix = beijingList ? 'bj-' : '';
   const s = tour[locale];
   const { file, alt } = tourCover(tour, s);
@@ -335,7 +324,14 @@ function tourFeature(tour, locale, assets, beijingList = false) {
   const video = { en: 'Video', zh: '视频', hant: '影片' }[locale];
   const unavailable = {en:'No dates available', zh:'暂无可订班期', hant:'暫無可訂班期'}[locale];
   const unverified = {en:'Departure dates on request',zh:'班期待确认',hant:'班期待確認'}[locale];
-  const price = !hasDepartures(tour) ? `<span class="tour-price">${tour.soldOut ? unavailable : unverified}</span>` : tour.price ? `<span class="tour-price">${escape(s.rate || '')} <strong>${escape(tour.price)}</strong> ${escape(s.person || '')}</span>` : '';
+  let price = '';
+  if (!hasDepartures(tour)) {
+    price = `<span class="tour-price">${tour.soldOut ? unavailable : unverified}</span>`;
+  } else if (tour.price) {
+    price = `<span class="tour-price">${escape(s.rate || '')} <strong>${escape(tour.price)}</strong> <span>${escape(s.person || '')}</span></span>`;
+  } else if (landing) {
+    price = `<span class="tour-price">${locale === 'en' ? 'Price on request' : '價格請洽詢'}</span>`;
+  }
   const search = [tour.id, tour.keywords, searchWords(tour), tour.video && 'video 视频 影片'].filter(Boolean).join(' ');
   return `<article class="tour-feature" id="${prefix}tour-${tour.city}-${tour.id}" ${beijingList ? 'data-bj-offer' : 'data-tour-offer'} data-days="${tour.days}" data-group="${group}" data-keywords="${escape(search)}">
         <a ${beijingList ? 'data-bj-product' : 'data-tour'}="${tour.id}" href="./tours/${tour.id}/${beijingList ? '?from=beijing' : ''}" aria-labelledby="${prefix}tour-name-${tour.id} ${prefix}tour-duration-${tour.id}${tour.video ? ' '+prefix+'tour-video-'+tour.id : ''} ${prefix}tour-read-${tour.id}">
@@ -349,14 +345,37 @@ function tourFeature(tour, locale, assets, beijingList = false) {
             <p>${escape(s.teaser)}</p>
           </div>
           <div class="tour-peek">
+            ${landing ? '<span class="tour-date" hidden></span>' : ''}
             ${price}
             <div class="tour-bottom">
-              <span class="tour-read" id="${prefix}tour-read-${tour.id}">${escape(read)} ${storyArrow}</span>
-              <span class="tour-duration" id="${prefix}tour-duration-${tour.id}">${escape(s.duration)}</span>
+              <span class="tour-read" id="${prefix}tour-read-${tour.id}">${landing ? (locale === 'en' ? 'View tour' : '查看行程') : escape(read)}${landing ? '' : ' '+storyArrow}</span>
+              <span class="tour-duration" id="${prefix}tour-duration-${tour.id}">${landing ? icon('CalendarDays',17) : ''}${escape(s.duration)}</span>
             </div>
           </div>
         </a>
       </article>`;
+}
+
+function mainNavigation(locale, detail = false) {
+  const en = locale === 'en';
+  const link = (id, label) => {
+    if (!detail) return `<a href="#${id}">${label}</a>`;
+    const back = id === 'trips';
+    return `<a ${back ? 'class="story-back" ' : ''}data-return="${id}" href="../../#${id}">${back ? storyArrow : ''}${label}</a>`;
+  };
+  const inquiry = (service, label, intro, prompt) =>
+    `<button type="button" data-service="${service}" data-intro="${escape(intro)}" data-prompt="${escape(prompt)}" aria-haspopup="dialog" aria-controls="contact-dialog">${label}</button>`;
+  return [
+    link('discover-beijing', en ? 'Destinations' : '目的地'),
+    link('trips', en ? 'Popular Routes' : '熱門路線'),
+    inquiry('medical', en ? 'Medical Service' : '醫療服務',
+      en ? 'Tell us the city, approximate dates and travel arrangements you need for your visit. Please leave out personal medical details.' : '請填寫就醫城市、大致日期與交通或語言協助需求。請勿提供病歷或個人醫療資料。',
+      en ? 'For example, is a transfer to a hospital in Shanghai possible in May?' : '例如，五月在上海就醫，能否安排飯店與醫院之間的接送？'),
+    inquiry('private', en ? 'Create My Trip<span class="private-label"> / Private Trip</span>' : '私人訂製行程',
+      en ? 'Where would you like to go? Share your ideas for a private trip, even if your dates are flexible.' : '想去哪裡旅行？日期還沒決定也沒關係，先告訴我們你對私人行程的想法。',
+      en ? 'What would you like to see or do? How much free time would you like?' : '有哪些想去的景點或想體驗的活動？想留多少自由時間？'),
+    link('stories', en ? 'Travel Stories' : '旅行故事')
+  ].join('\n        ');
 }
 
 function tourPage(tour, locale, collection) {
@@ -384,7 +403,6 @@ function tourPage(tour, locale, collection) {
     }
   };
   const back = `<a class="story-back" data-return="trips" href="../../#trips">${storyArrow}${escape(s.back || (zh ? '全部行程' : 'All journeys'))}</a>`;
-  const d = collection ? editorial[locale] : discover[locale];
   return `<!doctype html>
 <html lang="${t.language}">
 <head>
@@ -416,9 +434,9 @@ function tourPage(tour, locale, collection) {
 <body class="${collection ? 'collection ' : ''}reading tour-page">
   ${tourView({
     product: tour, locale, assetBase, icon, escape, back, mark: mark(assetBase), language: headerTools(locale, languageMenu(locale, path), true, icon),
-    links: [['picks', picksCopy[locale].nav], ['stories', zh ? '旅行故事' : 'Travel stories'], ['faq', d.faq]]
+    navigation: mainNavigation(locale, true)
   })}
-  ${contactDialog(locale, icon)}
+  ${contactDialog(locale, icon, true)}
 </body>
 </html>\n`;
 }
@@ -458,12 +476,11 @@ function faqSchema(items, language) {
 
 function page(locale, useCollection = false) {
   const t = copy[locale];
-  const edit = useCollection ? editorial[locale] : null;
+  const edit = editorial[locale];
   const faq = travelFaq(locale);
   const d = { ...discover[locale], ...edit };
-  const gallery = galleryFor(useCollection);
   const home = './';
-  const assets = edit ? (locale === 'en' ? '../assets' : '../../assets') : (locale === 'en' ? './assets' : '../assets');
+  const assets = useCollection ? (locale === 'en' ? '../assets' : '../../assets') : (locale === 'en' ? './assets' : '../assets');
   const canonical = pageUrl(locale);
   const en = locale === 'en';
   const bj = beijing(locale, assets, icon, escape, tour => tourFeature(tour, locale, assets, true));
@@ -474,9 +491,9 @@ function page(locale, useCollection = false) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>${edit ? { en: 'Private journeys | ', zh: '私人定制｜', hant: '私人訂製｜' }[locale] : ''}${escape(t.title)}</title>
-  <meta name="description" content="${escape(edit ? edit.description : t.description)}">
-  <meta name="robots" content="${indexable && !edit ? 'index' : 'noindex'},follow">
+  <title>${en ? "China Small Group Tours | CHINA TALE" : "中國精選小團旅行｜CHINA TALE"}</title>
+  <meta name="description" content="${escape(edit.description)}">
+  <meta name="robots" content="${indexable && !useCollection ? 'index' : 'noindex'},follow">
   <link rel="canonical" href="${canonical}">
   ${alternateLinks()}
   <link rel="icon" type="image/svg+xml" href="${assets}/china-tale-icon.svg">
@@ -484,29 +501,28 @@ function page(locale, useCollection = false) {
   <link rel="stylesheet" href="${assets}/styles.css">
   <script src="${assets}/language.js" defer></script>
   <script src="${assets}/help.js" defer></script>
-  ${edit ? `<link rel="stylesheet" href="${assets}/collection.css">` : ''}
+  <link rel="stylesheet" href="${assets}/collection.css">
   <script type="application/json" id="city-index">${cityIndex}</script>
   <script src="${assets}/interactions.js" defer></script>
   <link rel="stylesheet" href="${assets}/beijing.css">
   <script src="${assets}/beijing.js" defer></script>
   <link rel="stylesheet" href="${assets}/guide.css">
   <script src="${assets}/guide.js" defer></script>
+  <link rel="stylesheet" href="${assets}/home.css">
   ${faqSchema(faq, t.language)}
   ${tourListSchema(locale)}
 </head>
-<body${edit ? ' class="collection"' : ''}>
+<body class="collection ct-home">
   <a class="skip-link" href="#main">${t.skipLink}</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="${home}" aria-label="${t.homeLabel}">${mark(assets)}</a>
       ${bj.engines}
       <nav class="nav-links" id="navigation" aria-label="${t.navigation}">
-        <a href="#trips">${d.nav}</a>
-        <a href="#picks">${picksCopy[locale].nav}</a>
-        <a href="#stories">${locale !== 'en' ? '旅行故事' : 'Travel stories'}</a>
-        <a href="#faq">${d.faq}</a>
+        ${mainNavigation(locale)}
       </nav>
       <div class="header-actions">
+        <button type="button" class="nav-search" data-find-tour aria-controls="tour-search" aria-label="${d.submit}"><span>${en ? 'Search' : '搜尋'}</span>${icon('Search',19)}</button>
         ${headerTools(locale, languageMenu(locale), false, icon)}
         <button class="menu" type="button" aria-label="${d.menu}" aria-controls="navigation" aria-expanded="false">${icon('Menu',25)}${icon('X',25)}</button>
       </div>
@@ -514,20 +530,22 @@ function page(locale, useCollection = false) {
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="gallery" aria-live="off">
-        ${gallery.map((scene,i)=>`<figure class="hero-slide${i===0?' is-active':''}" data-slide="${i}" data-scene="${scene.id}" aria-hidden="${i!==0}">
-          <img src="${assets}/${scene.id}.jpg" alt="" width="${scene.width}" height="${scene.height}" fetchpriority="${i?'low':'high'}">
-          <figcaption class="wrap">${icon('MapPin',17)}${escape(scene[locale])}</figcaption>
-        </figure>`).join('\n        ')}
+      <div class="gallery" aria-hidden="true">
+        <img class="hero-scene wall is-current" src="${assets}/hero-great-wall.jpg" alt="" fetchpriority="high" data-hold="3450">
+        <video class="hero-scene tea" src="${assets}/hero-tea.mp4" muted playsinline preload="none" disablepictureinpicture data-hold="2950"></video>
+        <img class="hero-scene palace" src="${assets}/hero-palace.jpg" alt="" fetchpriority="low" decoding="async" data-hold="3100">
+        <video class="hero-scene ramparts" src="${assets}/hero-ramparts.mp4" muted playsinline preload="none" disablepictureinpicture data-hold="3400"></video>
+        <img class="hero-scene river" src="${assets}/hero-river.jpg" alt="" fetchpriority="low" decoding="async" data-hold="3300">
+        <video class="hero-scene lion" src="${assets}/hero-lion.mp4" muted playsinline preload="none" disablepictureinpicture data-hold="3050"></video>
       </div>
       <div class="hero-inner">
-        ${edit ? `<span class="intro">${edit.intro}</span>` : ''}
+        <span class="intro">${edit.intro}</span>
         <h1 id="hero-title">${d.title}</h1>
-        <p>${d.detail}</p>
+        <button class="open-finder" type="button" data-find-tour aria-haspopup="dialog" aria-controls="mobile-finder">${en ? 'Find your next trip' : '尋找精選行程'}${icon('Search',20)}</button>
         <form id="tour-search" role="search" aria-label="${d.nav}" autocomplete="off" action="#trips">
           <div class="place">
-            ${icon('Search',23)}
-            <input type="search" id="tour-query" aria-label="${d.q}" placeholder="${d.q}" enterkeyhint="search" autocomplete="off" aria-controls="tour-suggestions" aria-expanded="false" role="combobox" aria-haspopup="listbox" aria-autocomplete="list">
+            ${icon('MapPin',20)}
+            <input type="search" id="tour-query" aria-label="${d.q}" placeholder="${en ? 'Where to?' : '想去哪裡？'}" enterkeyhint="search" autocomplete="off" aria-controls="tour-suggestions" aria-expanded="false" role="combobox" aria-haspopup="listbox" aria-autocomplete="list">
             <div id="tour-suggestions" role="listbox" aria-label="${d.suggest}" hidden>
               <p>${d.suggest}</p>
               ${Array.from({ length: 6 }, () => `<button type="button" role="option" aria-selected="false" data-suggest="" hidden>${icon('MapPin',18)}<span></span></button>`).join('\n              ')}
@@ -535,7 +553,7 @@ function page(locale, useCollection = false) {
           </div>
           <div class="hs-choice hs-when">
             <button type="button" class="hs-trigger" id="hs-date" aria-expanded="false" aria-haspopup="dialog" aria-controls="hs-calendar">
-              ${icon('CalendarDays',21)}<span>${en ? 'Departure dates' : '出發日期'}</span>${icon('ChevronDown',16)}
+              ${icon('CalendarDays',21)}<span>${en ? 'When?' : '何時出發？'}</span>${icon('ChevronDown',16)}
             </button>
             <div class="hs-panel" id="hs-calendar" role="dialog" aria-labelledby="hs-month" aria-describedby="hs-range-hint" hidden>
               <div class="hs-month-nav">
@@ -570,16 +588,13 @@ function page(locale, useCollection = false) {
           <button type="submit" class="search-button">${icon('Search',21)}<span>${d.submit}</span></button>
         </form>
       </div>
-      ${edit ? '' : `<div class="dots wrap">${gallery.map((scene,i)=>`<button type="button" data-slide-to="${i}" aria-pressed="${!i}" aria-label="${escape(scene[locale])}"></button>`).join('')}</div>`}
+      <dialog id="mobile-finder" aria-labelledby="finder-title">
+        <header><h2 id="finder-title">${d.submit}</h2><button type="button" class="close-finder" aria-label="${en ? 'Close search' : '關閉搜尋'}">${icon('X',23)}</button></header>
+      </dialog>
     </section>
     <section class="wrap trips" id="trips" aria-labelledby="trips-title">
       <div class="trip-head">
-        <h2 id="trips-title">${edit ? edit.sectionTitle : t.routesTitle}</h2>
-        <div class="filters" role="group" aria-label="${t.routeFilters}">
-          <button type="button" data-filter="all" aria-pressed="true">${d.all}</button>
-          <button type="button" data-filter="single" aria-pressed="false">${d.local}</button>
-          <button type="button" data-filter="multi" aria-pressed="false">${d.multi}</button>
-        </div>
+        <div><p class="home-kicker">${en ? 'Featured tours' : '精選行程'}</p><h2 id="trips-title">${edit.sectionTitle}</h2></div>
       </div>
       <div id="search-report" hidden>
         <span id="search-term"></span>
@@ -623,11 +638,11 @@ function page(locale, useCollection = false) {
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="brand" href="${home}" aria-label="${t.homeLabel}">${mark(assets)}</a>
-      <p>${t.footerNote}</p>
+      <p>${en ? 'Small-group journeys across China' : '中國精選小團旅行'}</p>
     </div>
   </footer>
-  ${contactDialog(locale, icon)}
-  ${routes.map((route, index) => sampleDialog(route, locale, assets, edit, index)).join('\n  ')}
+  ${contactDialog(locale, icon, true)}
+  ${routes.map((route, index) => sampleDialog(route, locale, assets, useCollection ? edit : null, index)).join('\n  ')}
 </body>
 </html>\n`.replace(/^[ \t]+$/gm, '');
 }

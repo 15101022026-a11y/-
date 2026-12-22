@@ -11,6 +11,12 @@
   const dialog = document.getElementById('contact-dialog');
   const form = document.getElementById('contact-form');
   const fields = [...form.querySelectorAll('input, textarea')];
+  const title = document.getElementById('contact-title');
+  const intro = document.getElementById('service-intro');
+  const plan = document.getElementById('private-plan');
+  const body = form.elements.contactBody;
+  const defaultTitle = title.textContent;
+  const defaultPrompt = body.placeholder;
   const preview = document.getElementById('contact-preview');
   const summary = document.getElementById('contact-summary');
   const copy = document.getElementById('contact-copy');
@@ -68,6 +74,19 @@
     toggle.focus({ preventScroll: true });
     dialog.showModal();
   });
+  document.querySelectorAll('button[data-service]').forEach(button => {
+    button.addEventListener('click', () => {
+      const privateTrip = button.dataset.service === 'private';
+      if (mobileNav?.getAttribute('aria-expanded') === 'true') mobileNav.focus({preventScroll:true});
+      dialog.dataset.service = button.dataset.service;
+      title.textContent = button.firstChild.textContent;
+      intro.textContent = button.dataset.intro;
+      intro.hidden = false;
+      body.placeholder = button.dataset.prompt;
+      plan.hidden = plan.disabled = !privateTrip;
+      dialog.showModal();
+    });
+  });
   document.getElementById('contact-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
@@ -77,6 +96,13 @@
   });
   dialog.addEventListener('close', () => {
     form.reset();
+    delete dialog.dataset.service;
+    title.textContent = defaultTitle;
+    body.placeholder = defaultPrompt;
+    if (plan) {
+      intro.hidden = true;
+      plan.hidden = plan.disabled = true;
+    }
     fields.forEach(field => field.setCustomValidity(''));
     form.hidden = false;
     preview.hidden = true;
@@ -91,16 +117,19 @@
   }
   form.addEventListener('submit', event => {
     event.preventDefault();
-    for (const field of fields) {
-      field.setCustomValidity(!field.value.trim() ? form.dataset.empty :
+    const active = fields.filter(field => !field.matches(':disabled'));
+    for (const field of active) {
+      field.setCustomValidity(field.required && !field.value.trim() ? form.dataset.empty :
         field.validity.typeMismatch ? form.dataset.invalid : '');
     }
     if (!form.reportValidity()) return;
     const separator = document.documentElement.lang.startsWith('zh') ? '：' : ': ';
-    summary.value = fields.map(field => {
+    const lines = active.filter(field => field.value.trim()).map(field => {
       const label = field.labels[0].firstChild.textContent.trim();
       return label + separator + field.value.trim();
-    }).join('\n');
+    });
+    if (dialog.dataset.service) lines.unshift(title.textContent, '');
+    summary.value = lines.join('\n');
     form.hidden = true;
     preview.hidden = false;
     summary.focus();

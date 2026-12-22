@@ -12,7 +12,7 @@ const scenes = {
 
 export function galleryFor(collection) {
   const order = collection
-    ? ['west-lake', 'zhangjiajie', 'shanghai', 'guilin', 'temple', 'jiuzhaigou', 'canton']
+    ? ['great-wall', 'zhangjiajie', 'shanghai', 'guilin', 'temple', 'jiuzhaigou', 'west-lake', 'canton']
     : ['great-wall', 'guilin', 'shanghai', 'zhangjiajie', 'west-lake', 'jiuzhaigou'];
   return order.map(id => ({ id, ...scenes[id] }));
 }

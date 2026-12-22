@@ -74,13 +74,22 @@ export function beijing(locale, assets, icon, escape, productCard) {
     const name=city.names[lang], local=str=>str.replace(t.city,name);
     return [key,{name,title:local(t.title),where:local(t.where),reset:local(t.reset)}];
   }));
+  const cityNotes = locale === 'en' ? {
+    beijing: 'Walk the Great Wall, wander the hutongs and go backstage at the opera.',
+    xian: 'Meet the Terracotta Warriors and follow the walls of the old capital.',
+    shanghai: 'Stroll along the Bund and see the skyline from the Huangpu River.'
+  } : {
+    beijing: '登長城、逛胡同，走進京劇後臺看演員上妝。',
+    xian: '近看兵馬俑的神情，再沿古城牆漫步。',
+    shanghai: '漫步外灘，從黃浦江上欣賞兩岸天際線。'
+  };
   const city = Object.entries(cities).map(([key,{name}])=>
-    '<a class="bj-city" href="#'+key+'">'+thumb(destinations[key].photo)+'<strong>'+name+'</strong></a>').join('');
+    '<a class="bj-city" href="#'+key+'">'+thumb(destinations[key].photo)+'<strong>'+name+'</strong><p>'+cityNotes[key]+'</p></a>').join('');
   const credits = `<details class="bj-credits"><summary>${t.credit}</summary>${photoCredits()}</details>`;
   const guide = attractions(locale,assets,icon,escape,credits);
   const browse = `<div class="wrap bj-start" id="discover-beijing">
-    <section aria-labelledby="bj-endless"><h2 class="bj-section-title" id="bj-endless">${t.endless}</h2><div class="bj-cities">${city}</div></section>
-    <section aria-labelledby="bj-must"><div class="sg-rail-title"><h2 class="bj-section-title" id="bj-must">${t.must}</h2>${guide.more}</div>
+    <section aria-labelledby="bj-endless"><p class="home-kicker">${locale==='en'?'Explore by city':'探索目的地'}</p><h2 class="bj-section-title" id="bj-endless">${t.endless}</h2><div class="bj-cities">${city}</div></section>
+    <section aria-labelledby="bj-must"><p class="home-kicker">${locale==='en'?'City guides':'城市指南'}</p><div class="sg-rail-title"><h2 class="bj-section-title" id="bj-must">${t.must}</h2>${guide.more}</div>
       ${guide.filters}
       <div class="bj-carousel">
         <button type="button" class="bj-prev" aria-label="${t.prev}" hidden>${icon('ChevronDown')}</button>
